@@ -55,9 +55,9 @@ filled dark version, `_alt` a twin that swaps to another token in dark mode.
 | `fg-white`                          | White icons in both themes                         |
 | `fg-brand-primary` (+ `_alt`)       | Brand icons, progress bar; `_alt` gray in dark     |
 | `fg-brand-secondary` (+ `_alt`)     | Brand arrows and accents; `_alt` gray in dark      |
-| `fg-error-primary` / `-secondary`   | Error FeaturedIcon / ticker-bar down arrow         |
+| `fg-error-primary` / `-secondary`   | Error FeaturedIcon / down arrow on a price change  |
 | `fg-warning-primary` / `-secondary` | Warning FeaturedIcon / warning icon in text        |
-| `fg-success-primary` / `-secondary` | Success FeaturedIcon / ticker-bar up arrow, dots   |
+| `fg-success-primary` / `-secondary` | Success FeaturedIcon / up arrow, dots              |
 | `fg-disabled` (+ `_subtle`)         | Disabled Button; `_subtle` ButtonGroup icons, dots |
 
 ## Background Color

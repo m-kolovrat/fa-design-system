@@ -24,7 +24,7 @@ below: two arrow triggers over the slides and a `CarouselIndicator` that wires `
 - Content the reader must see (prices, key facts, the main story): show it in the page; slides after
   the first are rarely seen.
 - Switching between views of the same data: `Tabs` or `ButtonGroup`.
-- A scrolling ticker: `TickerBar` in the [site header](site-header.md).
+- A scrolling ticker: it belongs to the app's site header, which isn't part of this library.
 - Paging through a list of results: `Pagination`.
 
 ## Rules

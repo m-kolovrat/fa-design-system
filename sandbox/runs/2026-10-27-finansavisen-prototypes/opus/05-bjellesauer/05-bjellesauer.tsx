@@ -9,10 +9,6 @@ import { I18nProvider as AriaI18nProvider } from "react-aria-components";
 import { DateRangePicker } from "@/components/application/date-picker/date-range-picker";
 import { EmptyState } from "@/components/application/empty-state/empty-state";
 import { PaginationCardDefault } from "@/components/application/pagination/pagination";
-import { SiteFooter } from "@/components/application/site-footer/site-footer";
-import type { SiteNavItem } from "@/components/application/site-header/site-brands";
-import { SiteHeader } from "@/components/application/site-header/site-header";
-import type { TickerItem } from "@/components/application/site-header/ticker-bar";
 import { Table, TableCard } from "@/components/application/table/table";
 import { Tabs } from "@/components/application/tabs/tabs";
 import { Avatar } from "@/components/base/avatar/avatar";
@@ -786,61 +782,6 @@ const TeaserCard = () => (
     </TableCard.Root>
 );
 
-/* -------------------------------------------------------------------------------------------------
- * Page frame
- * -----------------------------------------------------------------------------------------------*/
-
-const navigation: SiteNavItem[][] = [
-    [
-        { label: "Siste nytt", href: "/siste" },
-        { label: "MittFA", href: "/mittfa" },
-    ],
-    [
-        {
-            label: "Børs",
-            href: "/bors",
-            current: true,
-            items: [
-                { label: "Børsoversikt", href: "/bors" },
-                { label: "Aksjer", href: "/bors/aksjer" },
-                { label: "Bjellesauer", href: "/bjellesauer" },
-                { label: "Rapporter", href: "/bors/rapporter" },
-            ],
-        },
-        { label: "Makro", href: "/makro" },
-        { label: "Eiendom", href: "/eiendom" },
-        { label: "Shipping", href: "/shipping" },
-        { label: "Forum", href: "/forum" },
-    ],
-];
-
-const shortcuts: SiteNavItem[] = [
-    { label: "Siste", href: "/siste" },
-    { label: "Børs", href: "/bors", current: true },
-    { label: "Forum", href: "/forum" },
-    { label: "MittFA", href: "/mittfa" },
-];
-
-const ticker: TickerItem[] = [
-    { label: "Oslo Børs", value: "1 712,48", change: "0,62%", direction: "up", href: "/ticker/OSEBX" },
-    { label: "Brent spot", value: "74,15", change: "-0,88%", direction: "down", href: "/ticker/BRENT" },
-    { label: "USD/NOK", value: "10,94", change: "0,21%", direction: "up", href: "/ticker/USDNOK" },
-    { label: "Nordic Semi", value: "169,70", change: "2,35%", direction: "up", href: "/aksje/NOD" },
-];
-
-const footerLinks: SiteNavItem[][] = [
-    [
-        { label: "eAvis", href: "/eavis" },
-        { label: "Annonse", href: "/annonse" },
-        { label: "Bedriftsabonnement", href: "/bedrift" },
-    ],
-    [
-        { label: "Personvernerklæring", href: "/personvern" },
-        { label: "Vilkår", href: "/vilkar" },
-        { label: "Samtykkeinnstillinger", href: "/samtykke" },
-    ],
-];
-
 const tabs = [
     { id: "handler", label: "Siste handler" },
     { id: "investorer", label: "Investorer" },
@@ -858,17 +799,6 @@ export const BjellesauerPage = ({ isSubscriber = true }: BjellesauerPageProps) =
     return (
         <AriaI18nProvider locale="nb-NO">
             <div className="min-h-dvh bg-secondary_alt">
-                <SiteHeader
-                    brand="fa"
-                    navigation={navigation}
-                    shortcuts={shortcuts}
-                    tickerItems={ticker}
-                    user={isSubscriber ? { initials: "KN", href: "/min-side" } : undefined}
-                    loginHref="/logg-inn"
-                    subscribeHref="/abonnement"
-                    onSearchPress={() => undefined}
-                />
-
                 <main className="mx-auto w-full max-w-container px-4 py-6 md:px-8">
                     <div className="mb-6 flex flex-col gap-2">
                         <div className="flex items-center gap-2">
@@ -919,23 +849,6 @@ export const BjellesauerPage = ({ isSubscriber = true }: BjellesauerPageProps) =
                         <NewsletterCard />
                     </div>
                 </main>
-
-                <SiteFooter
-                    brand="fa"
-                    links={footerLinks}
-                    publisherInfo={["Utgis av Finansavisen AS", "Ansvarlig redaktør: Trond Sundnes", "Hoffsveien 70 A, 0214 Oslo"]}
-                    copyright="©2026 Finansavisen AS"
-                    disclaimer="Børsdata levert av Millistream. Aksjonærdata fra VPS."
-                    disclaimerHref="/om-data"
-                    contactHref="/kontakt-oss"
-                    socialLinks={[
-                        { platform: "facebook", href: "https://www.facebook.com/finansavisen" },
-                        { platform: "x", href: "https://x.com/finansavisen" },
-                        { platform: "linkedin", href: "https://www.linkedin.com/company/finansavisen" },
-                    ]}
-                    appStoreHref="https://apps.apple.com/no/app/finansavisen"
-                    googlePlayHref="https://play.google.com/store/apps/details?id=no.finansavisen"
-                />
             </div>
         </AriaI18nProvider>
     );

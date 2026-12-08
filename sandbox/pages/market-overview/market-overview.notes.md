@@ -1,5 +1,8 @@
 # Market overview (Børs)
 
+> **2026-12-08:** `SiteHeader` and `SiteFooter` were removed from the library (they live in the
+> frontend app now), so the page no longer renders them. The notes below describe the page as built.
+
 **Prompt:** `/Users/mihovil/Desktop/market-overview-brief.md` (an English PM brief written from
 screenshots of finansavisen.no/bors at about 1050 px). Brand `fa`; all copy in Norwegian.
 

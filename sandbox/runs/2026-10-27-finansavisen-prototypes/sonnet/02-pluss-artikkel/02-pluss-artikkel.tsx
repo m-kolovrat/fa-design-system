@@ -3,10 +3,6 @@
 import { type ReactNode, useState } from "react";
 import { Chat, Info, Link as LinkIcon, Lock, Mail, Share, Star, StarFilled } from "fa-icons";
 import type { Key } from "react-aria";
-import { SiteFooter } from "@/components/application/site-footer/site-footer";
-import { footerLinks } from "@/components/application/site-footer/site-footer.demo";
-import { SiteHeader } from "@/components/application/site-header/site-header";
-import { menu, navigation, shortcuts, tickerItems } from "@/components/application/site-header/site-header.demo";
 import { Avatar } from "@/components/base/avatar/avatar";
 import { AvatarLabelGroup } from "@/components/base/avatar/avatar-label-group";
 import { Badge, BadgeWithIcon } from "@/components/base/badges/badges";
@@ -232,15 +228,6 @@ export interface PlussArtikkelProps {
 
 export const PlussArtikkel = ({ isSubscriber = true }: PlussArtikkelProps) => (
     <div className="min-h-dvh bg-secondary_alt">
-        <SiteHeader
-            brand="fa"
-            navigation={navigation}
-            shortcuts={shortcuts}
-            tickerItems={tickerItems}
-            menu={menu}
-            user={isSubscriber ? { initials: "NN", href: "/min-side" } : undefined}
-        />
-
         <main className="bg-primary_alt">
             <article className="mx-auto flex w-full max-w-3xl flex-col gap-6 px-4 py-6 md:px-8 md:py-10">
                 {/* Article header */}
@@ -418,14 +405,5 @@ export const PlussArtikkel = ({ isSubscriber = true }: PlussArtikkelProps) => (
                 )}
             </article>
         </main>
-
-        <SiteFooter
-            brand="fa"
-            links={footerLinks}
-            publisherInfo={["Utgis av Hegnar Media AS", "Hoffsveien 70 A, PO Box 724 Skøyen, 0214 Oslo", "Sjefredaktør/adm.dir: Trygve Hegnar"]}
-            copyright="©2026 Hegnar Media AS"
-            disclaimer="Børsdata levert av Millistream. Nikkei 225 ©Nikkei Inc. TradingView Lightweight Charts™ og TradingView Advanced Charts™ er levert av TradingView, Inc."
-            disclaimerHref="/om-data"
-        />
     </div>
 );

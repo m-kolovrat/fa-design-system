@@ -3,10 +3,6 @@
 import { type ReactNode, useState } from "react";
 import { Ai, ArrowRight, Chat, Image as ImageIcon, Link as LinkIcon, Lock, Mail, Plus, Share, Star, StarFilled } from "fa-icons";
 import type { Key } from "react-aria";
-import { SiteFooter } from "@/components/application/site-footer/site-footer";
-import type { SiteNavItem } from "@/components/application/site-header/site-brands";
-import { SiteHeader } from "@/components/application/site-header/site-header";
-import type { TickerItem } from "@/components/application/site-header/ticker-bar";
 import { Avatar } from "@/components/base/avatar/avatar";
 import { AvatarLabelGroup } from "@/components/base/avatar/avatar-label-group";
 import { getInitials } from "@/components/base/avatar/utils";
@@ -17,40 +13,6 @@ import { ButtonUtility } from "@/components/base/buttons/button-utility";
 import { SocialButton } from "@/components/base/buttons/social-button";
 import { TextArea } from "@/components/base/textarea/textarea";
 import { cx } from "@/utils/cx";
-
-/* -------------------------------------------------------------------------------------------------
- * Data (placeholder where marked; see 02-pluss-artikkel.notes.md)
- * -----------------------------------------------------------------------------------------------*/
-
-const ticker: TickerItem[] = [
-    { label: "Oslo Børs", value: "1 712,48", change: "0,42%", direction: "up", href: "/ticker/OSEBX" },
-    { label: "Brent spot", value: "64,18", change: "-0,87%", direction: "down", href: "/ticker/Brent%20Spot%3DF" },
-    { label: "Dollar", value: "10,08", change: "0,12%", direction: "up", href: "/ticker/USDNOK" },
-    { label: "Euro", value: "11,71", change: "-0,05%", direction: "down", href: "/ticker/EURNOK" },
-    { label: "BRUT", value: "57,00", change: "-1,04%", direction: "down", href: "/ticker/BRUT" },
-];
-
-const navigation: SiteNavItem[][] = [
-    [
-        { label: "Siste nytt", href: "/siste" },
-        { label: "MittFa", href: "/mittfa" },
-    ],
-    [
-        { label: "Børs", href: "/bors" },
-        { label: "Shipping", href: "/shipping", current: true },
-        { label: "Makro", href: "/makro" },
-        { label: "Eiendom", href: "/eiendom" },
-        { label: "Forum", href: "/forum" },
-        { label: "Bjellesauer", href: "/bjellesauer" },
-    ],
-];
-
-const shortcuts: SiteNavItem[] = [
-    { label: "Siste", href: "/siste" },
-    { label: "Børs", href: "/bors" },
-    { label: "Shipping", href: "/shipping", current: true },
-    { label: "Forum", href: "/forum" },
-];
 
 type Period = "1d" | "1u" | "1m" | "6m" | "1aa" | "5aa";
 
@@ -520,17 +482,6 @@ export interface PlussArtikkelProps {
 
 export const PlussArtikkel = ({ isSubscriber = true }: PlussArtikkelProps) => (
     <div className="min-h-dvh bg-primary_alt">
-        <SiteHeader
-            brand="fa"
-            navigation={navigation}
-            shortcuts={shortcuts}
-            tickerItems={ticker}
-            user={isSubscriber ? { initials: "KH", href: "/min-side" } : undefined}
-            loginHref="/logg-inn"
-            subscribeHref="/abonnement"
-            onSearchPress={() => {}}
-        />
-
         <main className="mx-auto w-full max-w-container px-4 py-6 md:px-8 md:py-10">
             <article className="mx-auto flex max-w-5xl flex-col gap-6">
                 <ArticleHeader />
@@ -565,34 +516,6 @@ export const PlussArtikkel = ({ isSubscriber = true }: PlussArtikkelProps) => (
                 </div>
             </article>
         </main>
-
-        <SiteFooter
-            brand="fa"
-            links={[
-                [
-                    { label: "eAvis", href: "/eavis" },
-                    { label: "Abonnement", href: "/abonnement" },
-                    { label: "Annonse", href: "/annonse" },
-                ],
-                [
-                    { label: "Personvernerklæring", href: "/personvern" },
-                    { label: "Vilkår", href: "/vilkar" },
-                    { label: "Samtykkeinnstillinger", href: "/samtykke" },
-                ],
-            ]}
-            publisherInfo={["Utgis av Hegnar Media AS", "Ansvarlig redaktør: Trygve Hegnar", "Hoffsveien 70 A, 0214 Oslo"]}
-            copyright="©2026 Hegnar Media AS"
-            disclaimer="Børsdata levert av Millistream. Kurser kan være forsinket."
-            disclaimerHref="/om-data"
-            socialLinks={[
-                { platform: "facebook", href: "https://www.facebook.com/finansavisen" },
-                { platform: "x", href: "https://x.com/finansavisen" },
-                { platform: "linkedin", href: "https://www.linkedin.com/company/finansavisen" },
-            ]}
-            contactHref="/kontakt-oss"
-            appStoreHref="https://apps.apple.com/no/app/finansavisen"
-            googlePlayHref="https://play.google.com/store/apps/details?id=no.finansavisen"
-        />
     </div>
 );
 

@@ -5,8 +5,8 @@ settings, internal dashboards). Below `lg` each one turns into a mobile header w
 Figma: the sidebar and header navigation frames (see the story `design` ids); they haven't had
 a Fa redesign yet.
 
-**Not for the newspaper.** finansavisen.no, Kapital and Motor pages use
-[site-header](site-header.md) and [site-footer](site-footer.md).
+**Not for the newspaper.** finansavisen.no, Kapital and Motor pages use the site header and footer
+that the frontend app provides; they aren't part of this library.
 
 ```ts
 import type { NavAccountType } from "fa-design-system/components/application/app-navigation/base-components/nav-account-card";
@@ -35,13 +35,13 @@ import { SidebarNavigationSlim } from "fa-design-system/components/application/a
 
 ## Use something else when
 
-- Any newspaper page: `SiteHeader` / `SiteFooter`.
+- Any newspaper page: the app's site header and footer (not part of this library).
 - Sections inside one page: [tabs](tabs.md). A trail back up: [breadcrumbs](breadcrumbs.md).
 
 ## Rules
 
 - **app-nav-not-newspaper** NEVER Use these on finansavisen.no, Kapital or Motor pages. Because the
-  publication header, brand bar, ticker and Meny panel exist only in `SiteHeader`.
+  publication header, brand bar, ticker and Meny panel belong to the app's site header.
 - **app-nav-active-url** MUST Pass `activeUrl` with the current path. Because the active item and
   the open group are derived from it (`HeaderNavigationBase` also prefix-matches nested paths; an
   item's `current` overrides).
@@ -153,5 +153,5 @@ components); don't import them as library parts.
 
 ## See also
 
-Storybook: Application / Application navigation. Related: [site-header](site-header.md),
-[tabs](tabs.md), [dropdown](dropdown.md).
+Storybook: Application / Application navigation. Related: [tabs](tabs.md),
+[dropdown](dropdown.md), [breadcrumbs](breadcrumbs.md).

@@ -20,11 +20,6 @@ import {
     User,
     Users,
 } from "fa-icons";
-import { SiteFooter } from "@/components/application/site-footer/site-footer";
-import type { SiteNavItem } from "@/components/application/site-header/site-brands";
-import { SiteHeader } from "@/components/application/site-header/site-header";
-import type { SiteMenuContent } from "@/components/application/site-header/site-menu-panel";
-import type { TickerItem } from "@/components/application/site-header/ticker-bar";
 import { AvatarLabelGroup } from "@/components/base/avatar/avatar-label-group";
 import { getInitials } from "@/components/base/avatar/utils";
 import { Badge, BadgeWithDot, BadgeWithIcon } from "@/components/base/badges/badges";
@@ -33,101 +28,6 @@ import { ButtonUtility } from "@/components/base/buttons/button-utility";
 import { Input } from "@/components/base/input/input";
 import { FeaturedIcon } from "@/components/foundations/featured-icon/featured-icon";
 import { cx } from "@/utils/cx";
-
-/* -------------------------------------------------------------------------------------------------
- * Data (placeholder where the brief gives no figure; see 01-forside.notes.md)
- * -----------------------------------------------------------------------------------------------*/
-
-const tickerItems: TickerItem[] = [
-    { label: "Oslo Børs", value: "2 126,86", change: "0,09%", direction: "up", href: "/ticker/OSEBX" },
-    { label: "Brent spot", value: "114,93", change: "-0,20%", direction: "down", href: "/ticker/Brent%20Spot%3DF" },
-    { label: "Nikkei 225", value: "41 872,15", change: "0,62%", direction: "up", href: "/ticker/N225" },
-    { label: "Bitcoin", value: "1 021 480", change: "-1,34%", direction: "down", href: "/ticker/BTCNOK" },
-    { label: "EUR/NOK", value: "10,40", change: "0,12%", direction: "up", href: "/ticker/EURNOK" },
-    { label: "USD/NOK", value: "9,32", change: "-0,08%", direction: "down", href: "/ticker/USDNOK" },
-    { label: "Gull", value: "3 412,60", change: "0,41%", direction: "up", href: "/ticker/XAUUSD" },
-    { label: "US 10 år", value: "4,21", change: "-0,47%", direction: "down", href: "/ticker/US10Y" },
-];
-
-const navigation: SiteNavItem[][] = [
-    [
-        { label: "Siste nytt", href: "/siste" },
-        { label: "MittFa", href: "/mittfa" },
-    ],
-    [
-        {
-            label: "Børs",
-            href: "/bors",
-            items: [
-                { label: "Børsoversikt", href: "/bors" },
-                { label: "Råvarer", href: "/raavarer" },
-                { label: "Valuta", href: "/valuta" },
-                { label: "Rapporter", href: "/rapporter" },
-            ],
-        },
-        { label: "Investorchat", href: "/investorchat" },
-        { label: "Watchlist", href: "/watchlist" },
-        { label: "Forum", href: "/forum" },
-        { label: "Bjellesauer", href: "/bjellesauer" },
-    ],
-    [
-        { label: "Kapital", href: "/kapital" },
-        { label: "Motor", href: "/motor" },
-        { label: "Video", href: "/tv" },
-        { label: "Karriere", href: "/karriere" },
-    ],
-];
-
-const shortcuts: SiteNavItem[] = [
-    { label: "Siste", href: "/siste" },
-    { label: "Børs", href: "/bors" },
-    { label: "Watchlist", href: "/watchlist" },
-    { label: "Forum", href: "/forum" },
-    { label: "Bjellesauer", href: "/bjellesauer" },
-    { label: "Investorchat", href: "/investorchat" },
-];
-
-const menu: SiteMenuContent = {
-    columns: [
-        {
-            title: "Børs",
-            href: "/bors",
-            items: [
-                { label: "Børsoversikt", href: "/bors" },
-                { label: "Watchlist", href: "/watchlist" },
-                { label: "Bjellesauer", href: "/bjellesauer" },
-                { label: "Forum", href: "/forum" },
-            ],
-        },
-        {
-            title: "Video",
-            href: "/tv",
-            items: [
-                { label: "Børsmorgen", href: "/tv/borsmorgen" },
-                { label: "Fa Direkte", href: "/tv/fa-direkte" },
-            ],
-        },
-    ],
-    highlights: [
-        { label: "Min side", href: "/min-side" },
-        { label: "Last ned app", href: "/app" },
-    ],
-    eAvis: { weekday: "Tirsdag", date: "27.10.2026", href: "/eavis" },
-};
-
-const footerLinks: SiteNavItem[][] = [
-    [
-        { label: "eAvis", href: "/eavis" },
-        { label: "Annonse", href: "/annonse" },
-        { label: "Karriere", href: "/karriere" },
-        { label: "Bedriftsabonnement", href: "/bedrift" },
-    ],
-    [
-        { label: "Personvernerklæring", href: "/personvern" },
-        { label: "Vilkår", href: "/vilkar" },
-        { label: "Samtykkeinnstillinger", href: "/samtykke" },
-    ],
-];
 
 type Marker = "siste" | "populaert" | "mye-lest" | "borsoppdatering" | "pluss";
 
@@ -617,20 +517,6 @@ export interface ForsideProps {
 
 export const Forside = ({ userName }: ForsideProps) => (
     <div className="min-h-dvh bg-secondary_alt">
-        <SiteHeader
-            brand="fa"
-            className="sticky top-0 z-30"
-            tickerItems={tickerItems}
-            navigation={navigation}
-            shortcuts={shortcuts}
-            menu={menu}
-            user={userName ? { initials: getInitials(userName), href: "/min-side" } : undefined}
-            loginHref="/logg-inn"
-            subscribeHref="/abonnement"
-            onSearchPress={() => {
-                // Prototype: the app opens its search view here.
-            }}
-        />
         <main className="mx-auto w-full max-w-container px-4 py-6 md:px-8">
             <h1 className="sr-only">Finansavisen – forsiden</h1>
             <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
@@ -666,21 +552,6 @@ export const Forside = ({ userName }: ForsideProps) => (
                 </aside>
             </div>
         </main>
-        <SiteFooter
-            brand="fa"
-            links={footerLinks}
-            publisherInfo={["Utgis av Hegnar Media AS", "Hoffsveien 70 A, 0214 Oslo", "Sjefredaktør/adm.dir: Trygve Hegnar"]}
-            copyright="©2026 Hegnar Media AS"
-            disclaimer="Børsdata levert av Millistream. Nikkei 225 ©Nikkei Inc."
-            disclaimerHref="/om-data"
-            contactHref="/kontakt-oss"
-            appStoreHref="https://apps.apple.com/no/app/finansavisen"
-            googlePlayHref="https://play.google.com/store/apps/details?id=no.finansavisen"
-            socialLinks={[
-                { platform: "facebook", href: "https://facebook.com/finansavisen" },
-                { platform: "linkedin", href: "https://linkedin.com/company/finansavisen" },
-            ]}
-        />
     </div>
 );
 

@@ -25,8 +25,7 @@ import { FaLargeLogo, Flag, type FlagName, KapitalLargeLogo, MotorLogo, NorwayNo
 
 ## Use something else when
 
-- The site header or footer logo: pass `brand` to `SiteHeader` / `SiteFooter`; they pick the logo
-  from `siteBrands`.
+- The site header or footer logo: part of the app's site header and footer, not this library.
 - "Sign in with Google/Apple": `SocialButton` (see [button](button.md)).
 - A generic UI icon: an `fa-icons` icon (`FlagIcon` is the flag _icon_, `Flag` is the country lookup).
 
@@ -123,5 +122,4 @@ Spotify, Stripe, Twitch, Webflow, WhatsApp, Wise). Don't draw the missing ones; 
 ## See also
 
 Storybook: Foundations / Flags, Foundations / Logos, Foundations / Payment Icons. Related:
-[badge](badge.md) (`BadgeWithFlag`), [select](select.md), [radio](radio.md),
-[site-header](site-header.md), [site-footer](site-footer.md).
+[badge](badge.md) (`BadgeWithFlag`), [select](select.md), [radio](radio.md).

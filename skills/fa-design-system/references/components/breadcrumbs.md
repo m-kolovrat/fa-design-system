@@ -14,8 +14,8 @@ import { Breadcrumbs } from "fa-design-system/components/application/breadcrumbs
 
 ## Use something else when
 
-- Top-level navigation between sections: `SiteHeader` (newspaper) or
-  [app-navigation](app-navigation.md) (app screens).
+- Top-level navigation between sections: the app's site header (newspaper pages; not part of
+  this library) or [app-navigation](app-navigation.md) (app screens).
 - Peer sections on one page: [tabs](tabs.md).
 - A single "back" link: `Button href color="link-gray" iconLeading={ArrowLeft}`.
 
@@ -69,5 +69,5 @@ Aria `Link` props.
 
 ## See also
 
-Storybook: Application / Breadcrumbs (Playground, Variants). Related: [site-header](site-header.md),
-[tabs](tabs.md).
+Storybook: Application / Breadcrumbs (Playground, Variants). Related: [tabs](tabs.md),
+[app-navigation](app-navigation.md).

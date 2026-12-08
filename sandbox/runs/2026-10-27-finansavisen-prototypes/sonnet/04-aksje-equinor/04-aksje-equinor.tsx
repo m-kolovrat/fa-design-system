@@ -6,10 +6,6 @@ import type { Key } from "react-aria";
 import { Area, AreaChart, Bar, BarChart, CartesianGrid, Legend, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { Alert } from "@/components/application/alerts/alert";
 import { ChartLegendContent, ChartTooltipContent } from "@/components/application/charts/charts-base";
-import { SiteFooter } from "@/components/application/site-footer/site-footer";
-import type { SiteNavItem } from "@/components/application/site-header/site-brands";
-import { SiteHeader } from "@/components/application/site-header/site-header";
-import type { TickerItem } from "@/components/application/site-header/ticker-bar";
 import { Table } from "@/components/application/table/table";
 import { Tabs } from "@/components/application/tabs/tabs";
 import { Avatar } from "@/components/base/avatar/avatar";
@@ -245,46 +241,6 @@ const financials = {
     ],
 };
 
-const navigation: SiteNavItem[][] = [
-    [
-        { label: "Siste nytt", href: "/siste" },
-        { label: "MittFa", href: "/mittfa" },
-    ],
-    [
-        {
-            label: "Børs",
-            href: "/bors",
-            current: true,
-            items: [
-                { label: "Børsoversikt", href: "/bors" },
-                { label: "Aksjer", href: "/bors/aksjer" },
-            ],
-        },
-        { label: "Makro", href: "/makro" },
-        { label: "Meninger", href: "/meninger" },
-    ],
-];
-const shortcuts: SiteNavItem[] = [
-    { label: "Siste", href: "/siste" },
-    { label: "Børs", href: "/bors", current: true },
-    { label: "Forum", href: "/forum" },
-];
-const ticker: TickerItem[] = [
-    { label: "Oslo Børs", value: "1 412,86", change: "-0,71%", direction: "down", href: "/ticker/OSEBX" },
-    { label: "Brent spot", value: "79,64", change: "-1,12%", direction: "down", href: "/ticker/BRENT" },
-    { label: "USD/NOK", value: "10,92", change: "0,21%", direction: "up", href: "/ticker/USDNOK" },
-];
-const footerLinks: SiteNavItem[][] = [
-    [
-        { label: "eAvis", href: "/eavis" },
-        { label: "Annonse", href: "/annonse" },
-    ],
-    [
-        { label: "Personvernerklæring", href: "/personvern" },
-        { label: "Vilkår", href: "/vilkar" },
-    ],
-];
-
 /* ------------------------------------------------------------------ */
 /* Page-local building blocks                                          */
 /* ------------------------------------------------------------------ */
@@ -369,8 +325,6 @@ export const AksjeEquinor = () => {
 
     return (
         <div className="min-h-dvh bg-secondary_alt">
-            <SiteHeader brand="fa" navigation={navigation} shortcuts={shortcuts} tickerItems={ticker} homeHref="/" />
-
             {priceHidden && (
                 <div className="fixed inset-x-0 top-0 z-40 border-b border-secondary bg-primary_alt px-4 py-2 md:px-8">
                     <div className="flex items-center gap-3">
@@ -908,17 +862,6 @@ export const AksjeEquinor = () => {
                     </div>
                 </div>
             </main>
-
-            <SiteFooter
-                brand="fa"
-                links={footerLinks}
-                publisherInfo={["Utgis av Hegnar Media AS", "Hoffsveien 70 A, 0214 Oslo"]}
-                copyright="©2026 Hegnar Media AS"
-                disclaimer="Børsdata levert av Millistream. Kursene kan være forsinket."
-                contactHref="/kontakt-oss"
-                appStoreHref="/app"
-                googlePlayHref="/app"
-            />
         </div>
     );
 };

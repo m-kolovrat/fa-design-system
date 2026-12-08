@@ -12,6 +12,12 @@ turns `@/` imports into relative ones). `dist/` is not committed.
   path as `@/components/<path>` here. A folder with an `index.tsx` needs its own `exports` entry.
 - **Release:** run `npm test` and `npm run build`, then `npm version minor` (`patch` for fixes only,
   `major` when a component, prop or export is renamed or removed), then `git push --follow-tags`.
+- **GitHub Release:** pushing the tag runs `.github/workflows/release.yml`, which re-runs the
+  checks on the tagged commit, confirms the tag matches `package.json`'s version, and creates a
+  GitHub Release with notes generated from the pull requests merged since the previous tag. Apps
+  still install from the tag; the Release is the changelog. Edit its notes on GitHub afterwards to
+  call out anything breaking (a removed component, a renamed prop) and what apps must change. If
+  the workflow fails, the tag stays but has no Release: fix the cause and re-run the job.
 - `styles/index.css` holds everything the components need except `@import "tailwindcss"`;
   `styles/globals.css` adds that for Storybook. Put new global CSS in `index.css`.
 - `npx fa-design-system setup` (`scripts/setup.mjs`) links the skill into an app's

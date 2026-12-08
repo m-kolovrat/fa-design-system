@@ -1,5 +1,8 @@
 # Portfolio watchlist
 
+> **2026-12-08:** `SiteHeader` and `SiteFooter` were removed from the library (they live in the
+> frontend app now), so the page no longer renders them. The notes below describe the page as built.
+
 **Prompt:** `/Users/mihovil/Desktop/portfolio-watchlist-brief.md` (PM brief written from screenshots, in
 English). Built as Finansavisen (`brand="fa"`), logged in, all copy in Norwegian.
 

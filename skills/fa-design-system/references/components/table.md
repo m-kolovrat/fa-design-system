@@ -21,7 +21,7 @@ import type { SortDescriptor as AriaSortDescriptor } from "react-aria-components
 - A list of articles or people with one main line each: a plain list (`ul`) or cards.
 - Two or three facts about one item: a description list (`dl`) in a card.
 - A trend over time: [charts](charts.md).
-- A ticker strip in the header: `TickerBar` (see [site-header](site-header.md)).
+- A ticker strip in the header: part of the app's site header, not this library.
 
 ## Rules
 

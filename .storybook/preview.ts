@@ -60,8 +60,6 @@ export const parameters = {
                 "Application",
                 [
                     "Application navigation",
-                    "Site header",
-                    "Site footer",
                     "Modals",
                     "Prompt modals",
                     "Command menus",

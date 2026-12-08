@@ -21,7 +21,7 @@ radii, container widths). Colors are matched to `styles/theme.css` where they ex
 - Font: Inter everywhere, plus **Merriweather italic** for opinion headlines and the "Meninger"
   label.
 - The article page takes the publication's header: a Kapital article on finansavisen.no shows the
-  orange Kapital header (`SiteHeader brand="kapital"`).
+  orange Kapital header (the header lives in the frontend app, not this library).
 
 ## 2. Layout
 
@@ -91,7 +91,7 @@ radii, container widths). Colors are matched to `styles/theme.css` where they ex
 | Live                  | Use                                  | Library                                           |
 | :-------------------- | :----------------------------------- | :------------------------------------------------ |
 | `#0373E3`             | Links, selected text, primary button | `brand-500` ✓                                     |
-| `#024588`             | Header bar                           | `brand-700` ✓ (`siteBrands.fa`)                   |
+| `#024588`             | Header bar                           | `brand-700` ✓                                     |
 | `#E6F1FC` / `#CDE3F9` | Selected chip, ticker badge fill     | ≈ `brand-50` / `brand-100`                        |
 | `#151719`             | Primary text                         | ≈ `gray-900` `#181D27` (different ramp)           |
 | `#67737E`             | Secondary text, table headers        | ≈ `gray-500` `#717680` (different ramp)           |

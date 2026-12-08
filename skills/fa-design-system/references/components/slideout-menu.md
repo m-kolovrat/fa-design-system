@@ -15,7 +15,7 @@ import { SlideoutMenu } from "fa-design-system/components/application/slideout-m
 ## Use something else when
 
 - A decision or a short form that needs full attention: `PromptModal` or `Modal`.
-- The newspaper's main menu: `SiteHeader` with `menu` (it opens `SiteMenuPanel`).
+- The newspaper's main menu: part of the app's site header, not this library.
 - App navigation on mobile: the sidebar components already include their own drawer
   (see [app-navigation](app-navigation.md)).
 

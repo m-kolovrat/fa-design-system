@@ -115,7 +115,7 @@ skill's rules and `references/tokens.md`. What's specific to building components
 ### Tokens
 
 A component may use a primitive ramp step (`brand-700`) only when its Figma component is bound to
-that primitive (as in `site-brands.ts`). Color, radius, spacing and type tokens are kept in sync
+that primitive. Color, radius, spacing and type tokens are kept in sync
 with Figma: `styles/theme.css` is what the system uses, `tokens/figma-tokens.json` is the Figma
 snapshot it's checked against. Don't change a token on one side only: design the change in Figma
 if it needs exploring, then land it in `theme.css` and the snapshot in one commit and run
@@ -186,7 +186,7 @@ gap, with an owner.
   including the "Last verified" date.
 - **Style overrides** (restyling a library component for one context) are tracked in
   [`docs/overrides.md`](docs/overrides.md). Keep each one in a single place on each side: a `_`
-  sub-component in Figma, one config or wrapper in code (e.g. `siteBrands[brand].search`). When a
+  sub-component in Figma, one config or wrapper in code. When a
   second place needs the same restyle, propose a real variant instead.
 - **Design and build, in either order:** a new component or variant MAY be designed in Figma first
   and built from its frame, or built in code first when that's the faster way to explore (`Num`

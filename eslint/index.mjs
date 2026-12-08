@@ -93,7 +93,7 @@ const LIBRARY_ELEMENT = `JSXOpeningElement:matches([name.name=${LIBRARY_COMPONEN
  *
  * Demo imports (no skill rule id; from the component pages' "Import" sections): `*.demo.tsx`
  * files are stripped from the package (`package.json` "files"), so importing one breaks at
- * install. Apps use the component and `siteContent` instead.
+ * install. Apps use the component itself.
  */
 const restrictedImports = [
     "error",
@@ -105,7 +105,7 @@ const restrictedImports = [
             },
             {
                 group: ["**/*.demo", "**/*.demo.tsx", "fa-design-system/**/*.demo*"],
-                message: "demo files aren't shipped; use the component and `siteContent`.",
+                message: "demo files aren't shipped; use the component itself.",
             },
         ],
     },

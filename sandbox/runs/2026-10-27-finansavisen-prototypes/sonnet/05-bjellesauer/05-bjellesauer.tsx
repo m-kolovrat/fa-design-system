@@ -8,10 +8,6 @@ import { I18nProvider as AriaI18nProvider } from "react-aria-components";
 import { DateRangePicker } from "@/components/application/date-picker/date-range-picker";
 import { EmptyState } from "@/components/application/empty-state/empty-state";
 import { PaginationCardDefault } from "@/components/application/pagination/pagination";
-import { SiteFooter } from "@/components/application/site-footer/site-footer";
-import { footerLinks } from "@/components/application/site-footer/site-footer.demo";
-import { SiteHeader } from "@/components/application/site-header/site-header";
-import { menu, navigation, shortcuts, tickerItems } from "@/components/application/site-header/site-header.demo";
 import { Table, TableCard } from "@/components/application/table/table";
 import { Tabs } from "@/components/application/tabs/tabs";
 import { Avatar } from "@/components/base/avatar/avatar";
@@ -816,16 +812,6 @@ export const Bjellesauer = ({ isSubscriber = true }: BjellesauerProps) => {
 
     return (
         <div className="min-h-dvh bg-secondary_alt">
-            <SiteHeader
-                brand="fa"
-                tickerItems={tickerItems}
-                navigation={navigation}
-                shortcuts={shortcuts}
-                menu={menu}
-                user={isSubscriber ? { initials: "NH", href: "/min-side" } : undefined}
-                loginHref="/logg-inn"
-                subscribeHref="/abonnement"
-            />
             <main className="mx-auto flex w-full flex-col gap-6 px-4 py-6 md:px-8">
                 <div className="flex flex-col gap-2">
                     <h1 className="text-display-xs font-semibold text-primary md:text-display-sm">Bjellesauer</h1>
@@ -878,19 +864,6 @@ export const Bjellesauer = ({ isSubscriber = true }: BjellesauerProps) => {
                     </>
                 )}
             </main>
-            <SiteFooter
-                brand="fa"
-                links={footerLinks}
-                publisherInfo={["Utgis av Hegnar Media AS", "Hoffsveien 70 A, PO Box 724 Skøyen, 0214 Oslo", "Sjefredaktør/adm.dir: Trygve Hegnar"]}
-                copyright="©2026 Hegnar Media AS"
-                disclaimer="Børsdata levert av Millistream. Nikkei 225 ©Nikkei Inc."
-                disclaimerHref="/om-data"
-                socialLinks={[
-                    { platform: "x", href: "https://x.com" },
-                    { platform: "facebook", href: "https://facebook.com" },
-                ]}
-                contactHref="/kontakt-oss"
-            />
         </div>
     );
 };

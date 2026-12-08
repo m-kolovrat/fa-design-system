@@ -26,9 +26,9 @@ Don't turn a stand-in into a new shared component on your own.
 
 ```tsx
 <div className="min-h-dvh bg-secondary_alt">
-    <SiteHeader brand="fa" className="sticky top-0 z-30" tickerItems={ticker} user={user} onSearchPress={openSearch} />
+    {/* the app's site header: sticky, not part of this library */}
     <main className="mx-auto w-full max-w-[1028px] p-4 md:p-6">{/* page content, at most 980 px */}</main>
-    <SiteFooter brand="fa" />
+    {/* the app's site footer */}
 </div>
 ```
 
@@ -37,11 +37,10 @@ uses the frame in "Ads (desktop)" instead, which adds the ad slots around the sa
 
 - The page background and the cards follow the surface levels in "Surfaces" below; the content
   column is 980 px ("Page width").
-- Navigation, shortcuts, the Meny panel and the footer content are the publication's defaults
-  (`siteContent[brand]`, see [site-header](components/site-header.md)); don't pass them unless the
-  page has its own. To mark the current section, map over `siteContent[brand].navigation`.
-- One `SiteHeader` and one `SiteFooter` per page, with the same `brand`. An article takes the brand
-  of its publication (a Kapital article shows `brand="kapital"`).
+- The site header and footer come from the frontend app that renders the page; they aren't part
+  of this library. In a prototype or demo, leave them out (or mark their place with a comment) and
+  never build a stand-in from library parts. An article takes the header of its publication (a
+  Kapital article shows the Kapital header).
 - One `h1` per page.
 
 ## Page width
@@ -89,7 +88,7 @@ These rules are for desktop (from `lg`). Below `lg`, ads follow "Ads (mobile and
 const showRails = "hidden min-[1344px]:flex"; // skyscrapers from 1344 px
 
 <div className="min-h-dvh bg-secondary_alt">
-    <SiteHeader brand="fa" className="sticky top-0 z-30" tickerItems={ticker} user={user} onSearchPress={openSearch} />
+    {/* the app's site header: sticky, not part of this library */}
     <div className="mx-auto w-full max-w-[1028px] p-4 min-[1344px]:grid min-[1344px]:max-w-none min-[1344px]:grid-cols-[1fr_980px_1fr] min-[1344px]:gap-x-6 min-[1344px]:px-2 md:p-6">
         <div className="flex min-w-0 flex-col gap-6 min-[1344px]:col-start-2 min-[1344px]:row-start-1">
             <AdPlaceholder name="Top banner" size="980×300" className="h-75 w-full max-lg:hidden" />
@@ -102,7 +101,7 @@ const showRails = "hidden min-[1344px]:flex"; // skyscrapers from 1344 px
             <AdPlaceholder name="Skyscraper" size="300×600" className="sticky aspect-[1/2] w-full max-w-75 self-start" style={{ top: headerHeight + 24 }} />
         </aside>
     </div>
-    <SiteFooter brand="fa" />
+    {/* the app's site footer */}
 </div>;
 ```
 
@@ -120,8 +119,8 @@ rail up to 300 px wide and keeps its 1:2 shape.
   changes.
 - **ads-skyscrapers** MUST Put the skyscrapers in the margins, outside the content column: 24 px
   from the column and at least 8 px from the window edge. They're sticky: their top lines up with
-  the top of the top banner, and while the reader scrolls they stay 24 px under the sticky
-  `SiteHeader` (`top` = the header's height + 24 px; measure the header, it differs by brand and
+  the top of the top banner, and while the reader scrolls they stay 24 px under the app's sticky
+  site header (`top` = the header's height + 24 px; measure the header, it differs by brand and
   breakpoint). Because they follow the reader down the page.
 - **ads-skyscraper-scaling** MUST Scale the skyscrapers with the window, keeping the 1:2 shape:
   300 × 600 at full size (from about 1650 px: 980 + 2 × (24 + 300 + 8) = 1644), down to 50 %,

@@ -29,10 +29,6 @@ import { Link as AriaLink, type SortDescriptor } from "react-aria-components";
 import { Area, AreaChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { ChartTooltipContent, selectEvenlySpacedItems } from "@/components/application/charts/charts-base";
 import { EmptyState } from "@/components/application/empty-state/empty-state";
-import { SiteFooter } from "@/components/application/site-footer/site-footer";
-import type { SiteNavItem } from "@/components/application/site-header/site-brands";
-import { SiteHeader } from "@/components/application/site-header/site-header";
-import type { TickerItem } from "@/components/application/site-header/ticker-bar";
 import { Table } from "@/components/application/table/table";
 import { Avatar } from "@/components/base/avatar/avatar";
 import { AvatarLabelGroup } from "@/components/base/avatar/avatar-label-group";
@@ -484,66 +480,6 @@ const watchlistData: Record<string, { value: number; todayKr: number; todayPct: 
         ],
     },
 };
-
-/* -------------------------------------------------------------------------------------------------
- * Header and footer data
- * -----------------------------------------------------------------------------------------------*/
-
-const tickerItems: TickerItem[] = [
-    { label: "Oslo Børs", value: "2 124,29", change: "-0,04%", direction: "down", href: "/ticker/OSEBX" },
-    { label: "Brent spot", value: "64,82", change: "-1,35%", direction: "down", href: "/ticker/BRENT" },
-    { label: "Dollar", value: "9,98", change: "-0,15%", direction: "down", href: "/ticker/USDNOK" },
-    { label: "Euro", value: "11,62", change: "0,08%", direction: "up", href: "/ticker/EURNOK" },
-    { label: "Gull", value: "4 118,20", change: "0,62%", direction: "up", href: "/ticker/XAUUSD" },
-    { label: "Bitcoin", value: "1 142 310", change: "-2,10%", direction: "down", href: "/ticker/BTCNOK" },
-];
-
-const navigation: SiteNavItem[][] = [
-    [
-        { label: "Siste nytt", href: "/siste" },
-        { label: "MittFa", href: "/mittfa" },
-    ],
-    [
-        { label: "Forum", href: "/forum" },
-        {
-            label: "Børs",
-            href: "/bors",
-            current: true,
-            items: [
-                { label: "Børsoversikt", href: "/bors" },
-                { label: "Råvarer", href: "/raavarer" },
-                { label: "Indekser", href: "/indekser" },
-                { label: "Kalender", href: "/kalender" },
-                { label: "Rapporter", href: "/rapporter" },
-            ],
-        },
-        { label: "Investorchat", href: "/investorchat" },
-        { label: "Watchlist", href: "/watchlist" },
-        { label: "Aksjer", href: "/aksjer" },
-        { label: "Valuta", href: "/valuta" },
-    ],
-];
-
-const shortcuts: SiteNavItem[] = [
-    { label: "Siste", href: "/siste" },
-    { label: "Børs", href: "/bors", current: true },
-    { label: "Aksjer", href: "/aksjer" },
-    { label: "Forum", href: "/forum" },
-    { label: "Watchlist", href: "/watchlist" },
-];
-
-const footerLinks: SiteNavItem[][] = [
-    [
-        { label: "eAvis", href: "/eavis" },
-        { label: "Annonse", href: "/annonse" },
-        { label: "Bedriftsabonnement", href: "/bedrift" },
-    ],
-    [
-        { label: "Personvernerklæring", href: "/personvern" },
-        { label: "Vilkår", href: "/vilkar" },
-        { label: "Samtykkeinnstillinger", href: "/samtykke" },
-    ],
-];
 
 /* -------------------------------------------------------------------------------------------------
  * Cards
@@ -1142,17 +1078,6 @@ export const BorsPage = ({ loggedIn = true }: BorsPageProps) => {
 
     return (
         <div className="min-h-dvh bg-secondary_alt">
-            <SiteHeader
-                brand="fa"
-                navigation={navigation}
-                shortcuts={shortcuts}
-                tickerItems={tickerItems}
-                user={loggedIn ? { initials: "KH", href: "/min-side" } : undefined}
-                loginHref="/logg-inn"
-                subscribeHref="/abonnement"
-                onSearchPress={focusSearch}
-            />
-
             <main className="mx-auto w-full max-w-container px-4 py-6 md:px-8">
                 <div className="mb-6 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
                     <div className="flex flex-col gap-1">
@@ -1208,23 +1133,6 @@ export const BorsPage = ({ loggedIn = true }: BorsPageProps) => {
                     <CalendarCard />
                 </div>
             </main>
-
-            <SiteFooter
-                brand="fa"
-                links={footerLinks}
-                publisherInfo={["Utgis av Hegnar Media AS", "Hoffsveien 70 A, 0214 Oslo"]}
-                copyright="©2026 Hegnar Media AS"
-                disclaimer="Børsdata levert av Millistream. Kursene er forsinket med minst 15 minutter med mindre sanntid er slått på."
-                disclaimerHref="/om-data"
-                socialLinks={[
-                    { platform: "facebook", href: "https://facebook.com/finansavisen" },
-                    { platform: "x", href: "https://x.com/finansavisen" },
-                    { platform: "linkedin", href: "https://linkedin.com/company/finansavisen" },
-                ]}
-                contactHref="/kontakt-oss"
-                appStoreHref="https://apps.apple.com/no/app/finansavisen"
-                googlePlayHref="https://play.google.com/store/apps/details?id=no.finansavisen"
-            />
         </div>
     );
 };
