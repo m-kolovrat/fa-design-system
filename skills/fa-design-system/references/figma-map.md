@@ -331,17 +331,9 @@ icon); the other badge exports take only `color="gray"`.
 
 ## Navigation (Finansavisen, Kapital, Motor)
 
-| Figma                                       | Code                                                                                                                                                                 |
-| ------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Header, Fa / Kapital / Motor Header         | `SiteHeader`, `fa-design-system/components/application/site-header/site-header`                                                                                      |
-| `Brand=Fa/Kapital/Motor`                    | `brand="fa"` / `"kapital"` / `"motor"`                                                                                                                               |
-| `Type=Desktop/Tablet/Mobile`                | nothing (responsive: mobile below `md`, tablet `md`, desktop `lg`)                                                                                                   |
-| `Bors Bar=True`                             | `tickerItems={[…]}`                                                                                                                                                  |
-| `Log In=True` / `Avatar=True`               | no `user` / `user={{ initials, href }}`                                                                                                                              |
-| Footer, Fa / Kapital / Motor Footer         | `SiteFooter`, `fa-design-system/components/application/site-footer/site-footer`; `brand`, `Type` as Header                                                           |
-| Ticker bar, Bors Bar                        | `TickerBar`, `.../site-header/ticker-bar`; use it through `tickerItems`                                                                                              |
-| Menu panel                                  | `SiteMenuPanel`; `SiteHeader` opens it with the publication's default `menu` (`siteContent[brand]`); `menu={…}` overrides, `menu={null}` removes it. `View` is state |
-| \_Header search, \_Header login, \_Nav link | built into `SiteHeader`                                                                                                                                              |
+Figma's Header, Footer, Ticker bar and Menu panel (with `_Header search`, `_Header login` and
+`_Nav link`) have no code here: the site header and footer are built in the frontend app, not this
+library (removed 2026-12-08). Leave them out of a page; don't rebuild them from library parts.
 
 ## Application navigation
 
@@ -520,8 +512,6 @@ Figma options with no code value, and code values Figma lacks. Don't map them yo
   (`components/application/table/table.tsx:151`).
 - Card header `Avatar=True` and the dropdown icon: `TableCard.Header` has neither
   (`components/application/table/table.tsx:72`).
-- Header `Buy=False`: "Kjøp" always renders
-  (`components/application/site-header/site-header.tsx:226`).
 - Date picker modal: no code (`DatePicker` is a popover,
   `components/application/date-picker/date-picker.tsx:40`).
 - \_File upload item base `Icon type=Simple`: no matching option; `fileIconVariant` is the file

@@ -1,12 +1,12 @@
 #!/usr/bin/env node
 // Layout probe: opens every story (or sandbox page) at phone and desktop width and fails when the
 // page is wider than the viewport, i.e. something overflows and the page scrolls sideways. This is
-// how the logged-out SiteHeader shipped 7 px too wide at 375 px for a week.
+// how a logged-out header once shipped 7 px too wide at 375 px for a week.
 //
 //     npm run storybook                      # or npm run sandbox
 //     npm run layout:check                   # against http://localhost:6006
 //     STORYBOOK_URL=http://localhost:6008 npm run layout:check
-//     npm run layout:check -- --only site-header --widths 375,1440
+//     npm run layout:check -- --only table --widths 375,1440
 //
 // Needs Playwright, which the library doesn't depend on: `npm i -D playwright && npx playwright
 // install chromium` once on the machine that runs it. Not part of `npm test` for that reason.

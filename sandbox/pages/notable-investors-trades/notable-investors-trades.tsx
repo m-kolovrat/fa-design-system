@@ -8,9 +8,6 @@ import { EmptyState } from "fa-design-system/components/application/empty-state/
 import { Modal, ModalBody, ModalHeader } from "fa-design-system/components/application/modals/modal";
 import { PaginationCardAdvanced } from "fa-design-system/components/application/pagination/pagination";
 import { type Period, type PeriodOption, PeriodSelector } from "fa-design-system/components/application/period-selector/period-selector";
-import { SiteFooter } from "fa-design-system/components/application/site-footer/site-footer";
-import type { SiteNavItem } from "fa-design-system/components/application/site-header/site-brands";
-import { SiteHeader } from "fa-design-system/components/application/site-header/site-header";
 import { Table } from "fa-design-system/components/application/table/table";
 import { Tabs } from "fa-design-system/components/application/tabs/tabs";
 import { Avatar } from "fa-design-system/components/base/avatar/avatar";
@@ -29,43 +26,6 @@ import { Calendar, ChevronDown, ChevronLeft, ChevronRight, ChevronUp, Download, 
 import type { Selection as AriaSelection, SortDescriptor as AriaSortDescriptor } from "react-aria-components";
 import { Button as AriaButton, I18nProvider as AriaI18nProvider } from "react-aria-components";
 import { LATEST_DATA_RECEIVED, LATEST_TRADE_DATE, type Trade, instruments, investors, trades } from "./data";
-
-// ── Site chrome ─────────────────────────────────────────────────────────────
-
-const navigation: SiteNavItem[][] = [
-    [
-        { label: "Siste nytt", href: "/siste" },
-        { label: "MittFa", href: "/mittfa" },
-    ],
-    [
-        { label: "Børs", href: "/bors" },
-        { label: "Forum", href: "/forum" },
-        { label: "Bjellesauer", href: "/bjellesauer", current: true },
-        { label: "Watchlist", href: "/watchlist" },
-        { label: "Investorchat", href: "/investorchat" },
-    ],
-];
-
-const shortcuts: SiteNavItem[] = [
-    { label: "Siste", href: "/siste" },
-    { label: "Børs", href: "/bors" },
-    { label: "Forum", href: "/forum" },
-    { label: "Bjellesauer", href: "/bjellesauer", current: true },
-    { label: "Watchlist", href: "/watchlist" },
-];
-
-const footerLinks: SiteNavItem[][] = [
-    [
-        { label: "eAvis", href: "/eavis" },
-        { label: "Annonse", href: "/annonse" },
-        { label: "Bedriftsabonnement", href: "/bedrift" },
-    ],
-    [
-        { label: "Personvernerklæring", href: "/personvern" },
-        { label: "Vilkår", href: "/vilkar" },
-        { label: "Samtykkeinnstillinger", href: "/samtykke" },
-    ],
-];
 
 const tabs = [
     { id: "/bjellesauer/siste-handler", label: "Siste handler" },
@@ -261,25 +221,6 @@ export const NotableInvestorsTradesPage = ({ isLoading = false }: NotableInvesto
     return (
         <AriaI18nProvider locale="nb-NO">
             <div className="min-h-dvh bg-secondary_alt">
-                <SiteHeader
-                    brand="fa"
-                    className="sticky top-0 z-30"
-                    navigation={navigation}
-                    shortcuts={shortcuts}
-                    menu={{
-                        columns: [
-                            {
-                                title: "Bjellesauer",
-                                href: "/bjellesauer",
-                                items: tabs.map((t) => ({ label: t.label, href: t.id })),
-                            },
-                        ],
-                    }}
-                    loginHref="/logg-inn"
-                    subscribeHref="/abonnement"
-                    onSearchPress={() => setSearchOpen(true)}
-                />
-
                 <main className="mx-auto flex w-full max-w-[1376px] flex-col gap-6 px-4 py-6 md:px-8">
                     {/* Intro: breadcrumb, title, description with the data caveat */}
                     <div className="flex flex-col gap-4">
@@ -594,22 +535,6 @@ export const NotableInvestorsTradesPage = ({ isLoading = false }: NotableInvesto
                         </Tabs.Panel>
                     </Tabs>
                 </main>
-
-                <SiteFooter
-                    brand="fa"
-                    links={footerLinks}
-                    publisherInfo={["Utgis av Hegnar Media AS", "Hoffsveien 70 A, 0214 Oslo"]}
-                    copyright="©2026 Hegnar Media AS"
-                    disclaimer="Børsdata levert av Millistream. Aksjonærdata fra Verdipapirsentralen (Euronext Securities Oslo)."
-                    disclaimerHref="/om-data"
-                    socialLinks={[
-                        { platform: "facebook", href: "https://www.facebook.com/finansavisen" },
-                        { platform: "linkedin", href: "https://www.linkedin.com/company/finansavisen" },
-                    ]}
-                    contactHref="/kontakt-oss"
-                    appStoreHref="https://apps.apple.com/no/app/finansavisen"
-                    googlePlayHref="https://play.google.com/store/apps/details?id=no.finansavisen"
-                />
 
                 {/* Transaction sheet (mobile rows) */}
                 <Modal isOpen={selected !== null} onOpenChange={(open) => !open && setSelected(null)} mobile="sheet">

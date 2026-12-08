@@ -21,7 +21,7 @@ import { Tabs } from "fa-design-system/components/application/tabs/tabs";
 - A segmented choice outside a card (a market, a currency, Liste / Kort for a whole page):
   `ButtonGroup`. Inside a card, a view or filter switch is tabs (see **tabs-type-by-place**). Chart periods
   (1D / 1M / 1Y): [period selector](period-selector.md).
-- The site's main navigation (Børs, Forum, Bjellesauer): `SiteHeader`; in logged-in app screens,
+- The site's main navigation (Børs, Forum, Bjellesauer): the app's site header (not part of this library); in logged-in app screens,
   [app-navigation](app-navigation.md).
 - Paging through a long list: [pagination](pagination.md).
 

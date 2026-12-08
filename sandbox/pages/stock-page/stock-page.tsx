@@ -8,9 +8,6 @@ import { EmptyState } from "fa-design-system/components/application/empty-state/
 import { notify } from "fa-design-system/components/application/notifications/notification";
 import { PaginationCardDefault } from "fa-design-system/components/application/pagination/pagination";
 import { type Period, type PeriodOption, PeriodSelector } from "fa-design-system/components/application/period-selector/period-selector";
-import { SiteFooter } from "fa-design-system/components/application/site-footer/site-footer";
-import type { SiteNavItem } from "fa-design-system/components/application/site-header/site-brands";
-import { SiteHeader } from "fa-design-system/components/application/site-header/site-header";
 import { Table } from "fa-design-system/components/application/table/table";
 import { Tabs } from "fa-design-system/components/application/tabs/tabs";
 import { Avatar } from "fa-design-system/components/base/avatar/avatar";
@@ -391,57 +388,6 @@ const stockTabs = [
     { slug: "konsensus", label: "Konsensus" },
     { slug: "faq", label: "FAQ" },
 ].map((t) => ({ id: `/ticker/NAS/${t.slug}`, href: `/ticker/NAS/${t.slug}`, label: t.label }));
-
-// ─── Header and footer content ─────────────────────────────────────────────────
-
-const navigation: SiteNavItem[][] = [
-    [
-        { label: "Siste nytt", href: "/siste" },
-        { label: "MittFA", href: "/mittfa" },
-        { label: "Forum", href: "/forum" },
-    ],
-    [
-        {
-            label: "Børs",
-            href: "/bors",
-            current: true,
-            items: [
-                { label: "Børsoversikt", href: "/bors" },
-                { label: "Aksjer", href: "/bors/aksjer" },
-                { label: "Valuta", href: "/bors/valuta" },
-            ],
-        },
-        { label: "AI-chat", href: "/ai-chat" },
-        { label: "Watchlist", href: "/watchlist" },
-        { label: "Bjellesauer", href: "/bjellesauer" },
-        { label: "Aksjer", href: "/bors/aksjer" },
-        { label: "Valuta", href: "/bors/valuta" },
-        { label: "400 Rikeste", href: "/400-rikeste" },
-        { label: "Video", href: "/video" },
-    ],
-];
-
-const shortcuts: SiteNavItem[] = [
-    { label: "Siste", href: "/siste" },
-    { label: "Børs", href: "/bors", current: true },
-    { label: "Forum", href: "/forum" },
-    { label: "Watchlist", href: "/watchlist" },
-    { label: "AI-chat", href: "/ai-chat" },
-];
-
-const footerLinks: SiteNavItem[][] = [
-    [
-        { label: "eAvis", href: "/eavis" },
-        { label: "Annonse", href: "/annonse" },
-        { label: "Bedriftsabonnement", href: "/bedrift" },
-        { label: "Tips oss", href: "/tips" },
-    ],
-    [
-        { label: "Personvernerklæring", href: "/personvern" },
-        { label: "Vilkår", href: "/vilkar" },
-        { label: "Samtykkeinnstillinger", href: "/samtykke" },
-    ],
-];
 
 // ─── Sections ──────────────────────────────────────────────────────────────────
 
@@ -1270,29 +1216,6 @@ export const StockPage = () => {
     return (
         <div className="min-h-dvh bg-secondary_alt">
             <div className="sticky top-0 z-30">
-                <SiteHeader
-                    brand="fa"
-                    navigation={navigation}
-                    shortcuts={shortcuts}
-                    user={{ initials: "MK", href: "/min-side" }}
-                    menu={{
-                        columns: [
-                            {
-                                title: "Børs",
-                                href: "/bors",
-                                items: [
-                                    { label: "Aksjer", href: "/bors/aksjer" },
-                                    { label: "Valuta", href: "/bors/valuta" },
-                                ],
-                            },
-                            { title: "Podcast", href: "/podcast", items: [{ label: "Aksjepodden", href: "/podcast/aksjepodden" }] },
-                        ],
-                        eAvis: { weekday: "Onsdag", date: "28.10.2026", href: "/eavis" },
-                    }}
-                    loginHref="/logg-inn"
-                    subscribeHref="/abonnement"
-                    onSearchPress={() => undefined}
-                />
                 <StickyStockBar visible={showBar} watch={watch} quote={quote} />
             </div>
 
@@ -1325,23 +1248,6 @@ export const StockPage = () => {
                     </Tabs.Panel>
                 </Tabs>
             </main>
-
-            <SiteFooter
-                brand="fa"
-                links={footerLinks}
-                publisherInfo={["Utgis av Hegnar Media AS", "Ansvarlig redaktør: Trond Sundnes", "Hoffsveien 70 A, 0214 Oslo"]}
-                copyright="©2026 Hegnar Media AS"
-                disclaimer="Børsdata levert av Millistream og Infront. Kursene er forsinket med minst 15 minutter."
-                disclaimerHref="/om-data"
-                socialLinks={[
-                    { platform: "facebook", href: "https://www.facebook.com/finansavisen" },
-                    { platform: "x", href: "https://x.com/finansavisen" },
-                    { platform: "linkedin", href: "https://www.linkedin.com/company/finansavisen" },
-                ]}
-                contactHref="/kontakt-oss"
-                appStoreHref="https://apps.apple.com/no/app/finansavisen"
-                googlePlayHref="https://play.google.com/store/apps/details?id=no.finansavisen"
-            />
         </div>
     );
 };

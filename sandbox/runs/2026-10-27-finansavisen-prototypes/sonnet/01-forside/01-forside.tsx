@@ -2,68 +2,12 @@
 
 import type { ReactNode } from "react";
 import { ArrowRight, Bookmark, Chat, Image as ImageIcon, Lock, Play, Plus, Star } from "fa-icons";
-import { SiteFooter } from "@/components/application/site-footer/site-footer";
-import type { SiteNavItem } from "@/components/application/site-header/site-brands";
-import { SiteHeader } from "@/components/application/site-header/site-header";
-import type { TickerItem } from "@/components/application/site-header/ticker-bar";
 import { Avatar } from "@/components/base/avatar/avatar";
 import { Badge, BadgeWithDot, BadgeWithIcon } from "@/components/base/badges/badges";
 import { Button } from "@/components/base/buttons/button";
 import { ButtonUtility } from "@/components/base/buttons/button-utility";
 import { FeaturedIcon } from "@/components/foundations/featured-icon/featured-icon";
 import { cx } from "@/utils/cx";
-
-/* ------------------------------------------------------------------ data (placeholder) */
-
-const tickerItems: TickerItem[] = [
-    { label: "Oslo Børs", value: "2 126,86", change: "0,09%", direction: "up", href: "/ticker/OSEBX" },
-    { label: "Brent spot", value: "114,93", change: "-0,20%", direction: "down", href: "/ticker/BRENT" },
-    { label: "Nikkei 225", value: "38 362,53", change: "-0,84%", direction: "down", href: "/ticker/N225" },
-    { label: "Bitcoin", value: "698 410", change: "1,12%", direction: "up", href: "/ticker/BTCNOK" },
-    { label: "EUR/NOK", value: "10,40", change: "0,12%", direction: "up", href: "/ticker/EURNOK" },
-    { label: "USD/NOK", value: "9,32", change: "-0,18%", direction: "down", href: "/ticker/USDNOK" },
-    { label: "Gull", value: "3 412,10", change: "0,35%", direction: "up", href: "/ticker/XAUUSD" },
-    { label: "US 10 år", value: "4,21", change: "-0,52%", direction: "down", href: "/ticker/US10Y" },
-];
-
-const navigation: SiteNavItem[][] = [
-    [
-        { label: "Siste nytt", href: "/siste" },
-        { label: "MittFa", href: "/mittfa" },
-    ],
-    [
-        { label: "Forum", href: "/forum" },
-        { label: "Børs", href: "/bors" },
-        { label: "Investorchat", href: "/investorchat" },
-        { label: "Watchlist", href: "/watchlist" },
-        { label: "Bjellesauer", href: "/bjellesauer" },
-    ],
-    [
-        { label: "Video", href: "/tv" },
-        { label: "Meninger", href: "/meninger" },
-    ],
-];
-
-const shortcuts: SiteNavItem[] = [
-    { label: "Siste", href: "/siste" },
-    { label: "Børs", href: "/bors" },
-    { label: "Watchlist", href: "/watchlist" },
-    { label: "Forum", href: "/forum" },
-    { label: "Bjellesauer", href: "/bjellesauer" },
-];
-
-const footerLinks: SiteNavItem[][] = [
-    [
-        { label: "eAvis", href: "/eavis" },
-        { label: "Annonse", href: "/annonse" },
-        { label: "Bedriftsabonnement", href: "/bedrift" },
-    ],
-    [
-        { label: "Personvernerklæring", href: "/personvern" },
-        { label: "Vilkår", href: "/vilkar" },
-        { label: "Samtykkeinnstillinger", href: "/samtykke" },
-    ],
-];
 
 type Marker = "Siste" | "Populært" | "Mye lest" | "Børsoppdatering" | "Pluss";
 
@@ -187,17 +131,6 @@ const Teaser = ({ story, big }: { story: Story; big?: boolean }) => (
 
 export const Forside = ({ loggedIn = false, userName = "Kari" }: { loggedIn?: boolean; userName?: string }) => (
     <div className="min-h-dvh bg-secondary_alt">
-        <SiteHeader
-            brand="fa"
-            navigation={navigation}
-            shortcuts={shortcuts}
-            tickerItems={tickerItems}
-            user={loggedIn ? { initials: userName.slice(0, 2).toUpperCase(), href: "/min-side" } : undefined}
-            loginHref="/logg-inn"
-            subscribeHref="/abonnement"
-            onSearchPress={() => {}}
-        />
-
         <main className="mx-auto flex w-full max-w-[1280px] flex-col gap-6 px-4 py-6 md:px-8">
             {/* Greeting / invitation */}
             {loggedIn ? (
@@ -397,17 +330,5 @@ export const Forside = ({ loggedIn = false, userName = "Kari" }: { loggedIn?: bo
                 </Button>
             </section>
         </main>
-
-        <SiteFooter
-            brand="fa"
-            links={footerLinks}
-            publisherInfo={["Utgis av Hegnar Media AS", "Hoffsveien 70 A, 0214 Oslo", "Sjefredaktør/adm.dir: Trygve Hegnar"]}
-            copyright="©2026 Hegnar Media AS"
-            disclaimer="Børsdata levert av Millistream."
-            disclaimerHref="/om-data"
-            contactHref="/kontakt-oss"
-            appStoreHref="#app"
-            googlePlayHref="#app"
-        />
     </div>
 );

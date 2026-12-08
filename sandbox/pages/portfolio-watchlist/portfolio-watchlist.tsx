@@ -7,11 +7,6 @@ import { EmptyState } from "fa-design-system/components/application/empty-state/
 import { Modal, ModalBody, ModalHeader } from "fa-design-system/components/application/modals/modal";
 import { PaginationCardAdvanced } from "fa-design-system/components/application/pagination/pagination";
 import { type Period, PeriodSelector } from "fa-design-system/components/application/period-selector/period-selector";
-import { SiteFooter } from "fa-design-system/components/application/site-footer/site-footer";
-import type { SiteNavItem } from "fa-design-system/components/application/site-header/site-brands";
-import { SiteHeader } from "fa-design-system/components/application/site-header/site-header";
-import type { SiteMenuContent } from "fa-design-system/components/application/site-header/site-menu-panel";
-import type { TickerItem } from "fa-design-system/components/application/site-header/ticker-bar";
 import { Table } from "fa-design-system/components/application/table/table";
 import { Tabs } from "fa-design-system/components/application/tabs/tabs";
 import { Avatar } from "fa-design-system/components/base/avatar/avatar";
@@ -132,80 +127,6 @@ const liveKpi = (kpi: Kpi, portfolio: ReturnType<typeof livePortfolio>): Kpi => 
     if (kpi.live === "gain" && kpi.percent !== undefined) return { ...kpi, value, percent: (value / kpi.value) * kpi.percent };
     return { ...kpi, value };
 };
-
-// ---------------------------------------------------------------------------------------------------------------------
-// Shell data (header, footer)
-
-const navigation: SiteNavItem[][] = [
-    [
-        { label: "Siste nytt", href: "/siste" },
-        { label: "MittFa", href: "/mittfa" },
-    ],
-    [
-        { label: "Forum", href: "/forum" },
-        {
-            label: "Børs",
-            href: "/bors",
-            items: [
-                { label: "Børsoversikt", href: "/bors" },
-                { label: "Råvarer", href: "/raavarer" },
-                { label: "Fond", href: "/fond" },
-                { label: "Kalender", href: "/kalender" },
-            ],
-        },
-        { label: "Investorchat", href: "/investorchat" },
-        { label: "Watchlist", href: "/watchlist", current: true },
-        { label: "Varsler", href: "/varsler" },
-        { label: "Aksjer", href: "/aksjer" },
-        { label: "Valuta", href: "/valuta" },
-    ],
-];
-
-const shortcuts: SiteNavItem[] = [
-    { label: "Siste", href: "/siste" },
-    { label: "Børs", href: "/bors" },
-    { label: "Forum", href: "/forum" },
-    { label: "Varsler", href: "/varsler" },
-    { label: "Watchlist", href: "/watchlist", current: true },
-    { label: "Chat", href: "/investorchat" },
-];
-
-const tickerItems: TickerItem[] = [
-    { label: "Oslo Børs", value: formatNumber(1612.48), change: pct(0.61), direction: "up", href: "/ticker/OSEBX" },
-    { label: "Brent spot", value: formatNumber(81.74), change: pct(1.32), direction: "up", href: "/ticker/BRENT" },
-    { label: "Dollar", value: formatNumber(10.86), change: pct(-0.21), direction: "down", href: "/ticker/USDNOK" },
-    { label: "Euro", value: formatNumber(11.72), change: pct(0.08), direction: "up", href: "/ticker/EURNOK" },
-    { label: "Gull", value: formatNumber(43812.5), change: pct(0.66), direction: "up", href: "/ticker/XAUNOK" },
-];
-
-const menu: SiteMenuContent = {
-    columns: [
-        {
-            title: "Børs",
-            href: "/bors",
-            items: [
-                { label: "Watchlist", href: "/watchlist" },
-                { label: "Varsler", href: "/varsler" },
-                { label: "Kalender", href: "/kalender" },
-            ],
-        },
-    ],
-    eAvis: { weekday: "Onsdag", date: "28.10.2026", href: "/eavis" },
-};
-
-const footerLinks: SiteNavItem[][] = [
-    [
-        { label: "eAvis", href: "/eavis" },
-        { label: "Annonse", href: "/annonse" },
-        { label: "Arkiv", href: "/arkiv" },
-        { label: "Bedriftsabonnement", href: "/bedrift" },
-    ],
-    [
-        { label: "Personvernerklæring", href: "/personvern" },
-        { label: "Vilkår", href: "/vilkar" },
-        { label: "Samtykkeinnstillinger", href: "/samtykke" },
-    ],
-];
 
 const aiPrompts = ["Oppsummer nyheter", "Analyser nøkkeltall", "Kjør helsesjekk", "Vis største svakheter", "Vis bull case", "Foreslå forbedringer"];
 
@@ -1225,21 +1146,6 @@ export const PortfolioWatchlistPage = () => {
     return (
         <LivePricesProvider>
             <div className="min-h-dvh bg-secondary_alt">
-                <SiteHeader
-                    brand="fa"
-                    className="sticky top-0 z-30"
-                    navigation={navigation}
-                    shortcuts={shortcuts}
-                    tickerItems={tickerItems}
-                    menu={menu}
-                    user={{ initials: "KH", href: "/min-side" }}
-                    loginHref="/logg-inn"
-                    subscribeHref="/abonnement"
-                    onSearchPress={() => {
-                        // Placeholder: opens the search view in the app.
-                    }}
-                />
-
                 <main className="mx-auto w-full max-w-container px-4 py-6 md:px-8">
                     <Tabs selectedKey={selected} onSelectionChange={setSelected}>
                         <WatchlistSelect value={selected as string} onChange={setSelected} className="md:hidden" />
@@ -1280,22 +1186,6 @@ export const PortfolioWatchlistPage = () => {
                         )}
                     </ModalBody>
                 </Modal>
-
-                <SiteFooter
-                    brand="fa"
-                    links={footerLinks}
-                    publisherInfo={["Utgis av Hegnar Media AS", "Hoffsveien 70 A, 0214 Oslo", "Sjefredaktør/adm.dir: Trygve Hegnar"]}
-                    copyright="©2026 Hegnar Media AS"
-                    disclaimer="Børsdata levert av Millistream. Indekser og valuta er forsinket minst 15 minutter."
-                    disclaimerHref="/om-data"
-                    socialLinks={[
-                        { platform: "facebook", href: "https://facebook.com/finansavisen" },
-                        { platform: "linkedin", href: "https://linkedin.com/company/finansavisen" },
-                    ]}
-                    contactHref="/kontakt-oss"
-                    appStoreHref="https://apps.apple.com/no/app/finansavisen"
-                    googlePlayHref="https://play.google.com/store/apps/details?id=no.finansavisen"
-                />
             </div>
         </LivePricesProvider>
     );

@@ -28,10 +28,6 @@ import { Area, AreaChart, Bar, BarChart, CartesianGrid, Tooltip as ChartTooltip,
 import { ChartLegendContent, ChartTooltipContent, selectEvenlySpacedItems } from "@/components/application/charts/charts-base";
 import { EmptyState } from "@/components/application/empty-state/empty-state";
 import { notify } from "@/components/application/notifications/notification";
-import { SiteFooter } from "@/components/application/site-footer/site-footer";
-import type { SiteNavItem } from "@/components/application/site-header/site-brands";
-import { SiteHeader } from "@/components/application/site-header/site-header";
-import type { TickerItem } from "@/components/application/site-header/ticker-bar";
 import { Table } from "@/components/application/table/table";
 import { Tabs } from "@/components/application/tabs/tabs";
 import { Avatar } from "@/components/base/avatar/avatar";
@@ -365,70 +361,6 @@ const watchlists = [
     { id: "min", label: "Min watchlist" },
     { id: "olje", label: "Olje og gass" },
     { id: "utbytte", label: "Utbytteaksjer" },
-];
-
-/* -------------------------------------------------------------------------------------------------
- * Page frame data
- * -----------------------------------------------------------------------------------------------*/
-
-const tickerItems: TickerItem[] = [
-    { label: "Oslo Børs", value: "1 712,48", change: "-0,82%", direction: "down", href: "/ticker/OSEBX" },
-    { label: "Brent spot", value: "71,36", change: "-1,94%", direction: "down", href: "/ticker/BRENT" },
-    { label: "Equinor", value: "444,30", change: "-1,46%", direction: "down", href: "/aksjer/EQNR" },
-    { label: "Dollar", value: "10,86", change: "0,21%", direction: "up", href: "/ticker/USDNOK" },
-    { label: "Euro", value: "11,72", change: "0,08%", direction: "up", href: "/ticker/EURNOK" },
-    { label: "Gull", value: "3 981,20", change: "0,37%", direction: "up", href: "/ticker/XAUUSD" },
-];
-
-const navigation: SiteNavItem[][] = [
-    [
-        { label: "Siste nytt", href: "/siste" },
-        { label: "MittFa", href: "/mittfa" },
-    ],
-    [
-        { label: "Forum", href: "/forum" },
-        {
-            label: "Børs",
-            href: "/bors",
-            current: true,
-            items: [
-                { label: "Børsoversikt", href: "/bors" },
-                { label: "Råvarer", href: "/raavarer" },
-                { label: "Kalender", href: "/kalender" },
-                { label: "Rapporter", href: "/rapporter" },
-                { label: "Aksjonærer", href: "/aksjonaerregister" },
-            ],
-        },
-        { label: "Investorchat", href: "/investorchat" },
-        { label: "Watchlist", href: "/watchlist" },
-        { label: "Bjellesauer", href: "/bjellesauer" },
-        { label: "Aksjer", href: "/aksjer" },
-    ],
-    [
-        { label: "Makro", href: "/makro" },
-        { label: "Energi", href: "/energi" },
-    ],
-];
-
-const shortcuts: SiteNavItem[] = [
-    { label: "Siste", href: "/siste" },
-    { label: "Børs", href: "/bors", current: true },
-    { label: "Forum", href: "/forum" },
-    { label: "Watchlist", href: "/watchlist" },
-];
-
-const footerLinks: SiteNavItem[][] = [
-    [
-        { label: "eAvis", href: "/eavis" },
-        { label: "Annonse", href: "/annonse" },
-        { label: "Arkiv", href: "/arkiv" },
-        { label: "Bedriftsabonnement", href: "/bedrift" },
-    ],
-    [
-        { label: "Personvernerklæring", href: "/personvern" },
-        { label: "Vilkår", href: "/vilkar" },
-        { label: "Samtykkeinnstillinger", href: "/samtykke" },
-    ],
 ];
 
 /* -------------------------------------------------------------------------------------------------
@@ -1145,8 +1077,6 @@ export const AksjeEquinor = ({ realtime = true, isSubscriber = false, defaultTab
 
     return (
         <div className="min-h-dvh bg-secondary_alt">
-            <SiteHeader brand="fa" navigation={navigation} shortcuts={shortcuts} tickerItems={tickerItems} loginHref="/logg-inn" subscribeHref="/abonnement" />
-
             <PriceBar realtime={realtime} />
 
             <Tabs selectedKey={tab} onSelectionChange={setTab}>
@@ -1227,18 +1157,6 @@ export const AksjeEquinor = ({ realtime = true, isSubscriber = false, defaultTab
                     </Tabs.Panel>
                 </main>
             </Tabs>
-
-            <SiteFooter
-                brand="fa"
-                links={footerLinks}
-                publisherInfo={["Utgis av Hegnar Media AS", "Hoffsveien 70 A, 0214 Oslo"]}
-                copyright="©2026 Hegnar Media AS"
-                disclaimer="Børsdata levert av Millistream. Kurser er forsinket minst 15 minutter med mindre annet er oppgitt."
-                disclaimerHref="/om-data"
-                contactHref="/kontakt-oss"
-                appStoreHref="https://apps.apple.com/no/app/finansavisen"
-                googlePlayHref="https://play.google.com/store/apps/details?id=no.finansavisen"
-            />
         </div>
     );
 };

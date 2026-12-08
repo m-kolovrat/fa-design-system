@@ -7,10 +7,6 @@ import type { SortDescriptor } from "react-aria-components";
 import { Area, AreaChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { ChartTooltipContent } from "@/components/application/charts/charts-base";
 import { EmptyState } from "@/components/application/empty-state/empty-state";
-import { SiteFooter } from "@/components/application/site-footer/site-footer";
-import type { SiteNavItem } from "@/components/application/site-header/site-brands";
-import { SiteHeader } from "@/components/application/site-header/site-header";
-import type { TickerItem } from "@/components/application/site-header/ticker-bar";
 import { Table } from "@/components/application/table/table";
 import { Avatar } from "@/components/base/avatar/avatar";
 import { AvatarLabelGroup } from "@/components/base/avatar/avatar-label-group";
@@ -41,79 +37,6 @@ const Change = ({ value, absolute, className }: { value: number; absolute?: numb
         {absolute !== undefined ? `(${pct(value)})` : pct(value)}
     </span>
 );
-
-/* -------------------------------------------------------------------------------------------------
- * Page data (placeholder values, see notes)
- * ---------------------------------------------------------------------------------------------- */
-
-const t = (label: string, value: number, change: number, href: string): TickerItem => ({
-    label,
-    value: num(value),
-    change: `${change > 0 ? "+" : "−"}${num(Math.abs(change))}%`,
-    direction: change >= 0 ? "up" : "down",
-    href,
-});
-
-const tickerItems: TickerItem[] = [
-    t("Oslo Børs", 2124.29, -0.04, "/ticker/OSEBX"),
-    t("OBX", 1486.12, 0.11, "/ticker/OBX"),
-    t("Brent spot", 81.42, -1.12, "/ticker/BRENT"),
-    t("Dollar", 10.58, 0.27, "/ticker/USDNOK"),
-    t("Euro", 11.71, 0.09, "/ticker/EURNOK"),
-    t("US 10 ÅR", 4.12, -0.64, "/ticker/US10Y"),
-    t("Bitcoin", 748210, 1.84, "/ticker/BTCNOK"),
-];
-
-const navigation: SiteNavItem[][] = [
-    [
-        { label: "Siste nytt", href: "/siste" },
-        { label: "MittFa", href: "/mittfa" },
-    ],
-    [
-        { label: "Forum", href: "/forum" },
-        {
-            label: "Børs",
-            href: "/bors",
-            current: true,
-            items: [
-                { label: "Børsoversikt", href: "/bors" },
-                { label: "Råvarer", href: "/raavarer" },
-                { label: "Krypto", href: "/krypto" },
-                { label: "Renter", href: "/renter" },
-                { label: "Fond", href: "/fond" },
-                { label: "Kalender", href: "/kalender" },
-                { label: "Rapporter", href: "/rapporter" },
-            ],
-        },
-        { label: "Investorchat", href: "/investorchat" },
-        { label: "Watchlist", href: "/watchlist" },
-        { label: "Bjellesauer", href: "/bjellesauer" },
-        { label: "Aksjer", href: "/aksjer" },
-        { label: "Valuta", href: "/valuta" },
-    ],
-];
-
-const shortcuts: SiteNavItem[] = [
-    { label: "Siste", href: "/siste" },
-    { label: "Børs", href: "/bors", current: true },
-    { label: "Watchlist", href: "/watchlist" },
-    { label: "Forum", href: "/forum" },
-    { label: "Aksjer", href: "/aksjer" },
-];
-
-const footerLinks: SiteNavItem[][] = [
-    [
-        { label: "eAvis", href: "/eavis" },
-        { label: "Annonse", href: "/annonse" },
-        { label: "Arkiv", href: "/arkiv" },
-        { label: "Bedriftsabonnement", href: "/bedrift" },
-    ],
-    [
-        { label: "Personvernerklæring", href: "/personvern" },
-        { label: "Vilkår", href: "/vilkar" },
-        { label: "Cookies", href: "/cookies" },
-    ],
-];
 
 /* ---- Main index chart ---- */
 
@@ -1004,16 +927,6 @@ export const BorsPage = ({ loggedIn = true }: { loggedIn?: boolean }) => {
 
     return (
         <div className="min-h-dvh bg-secondary_alt">
-            <SiteHeader
-                brand="fa"
-                navigation={navigation}
-                shortcuts={shortcuts}
-                tickerItems={tickerItems}
-                user={loggedIn ? { initials: "NK", href: "/min-side" } : undefined}
-                loginHref="/logg-inn"
-                subscribeHref="/abonnement"
-                onSearchPress={() => {}}
-            />
             <main className="mx-auto flex w-full flex-col gap-6 px-4 py-6 md:px-8">
                 <div className="flex flex-wrap items-end justify-between gap-4">
                     <div>
@@ -1093,22 +1006,6 @@ export const BorsPage = ({ loggedIn = true }: { loggedIn?: boolean }) => {
                     </WidgetCard>
                 </div>
             </main>
-            <SiteFooter
-                brand="fa"
-                links={footerLinks}
-                publisherInfo={["Utgis av Hegnar Media AS", "Hoffsveien 70 A, PO Box 724 Skøyen, 0214 Oslo", "Sjefredaktør/adm.dir: Trygve Hegnar"]}
-                copyright="©2026 Hegnar Media AS"
-                disclaimer="Børsdata levert av Millistream. Nikkei 225 ©Nikkei Inc. TradingView Lightweight Charts™ og TradingView Advanced Charts™ er levert av TradingView, Inc."
-                disclaimerHref="/om-data"
-                socialLinks={[
-                    { platform: "x", href: "https://x.com" },
-                    { platform: "facebook", href: "https://facebook.com" },
-                    { platform: "linkedin", href: "https://linkedin.com" },
-                ]}
-                contactHref="/kontakt"
-                appStoreHref="/app/ios"
-                googlePlayHref="/app/android"
-            />
         </div>
     );
 };

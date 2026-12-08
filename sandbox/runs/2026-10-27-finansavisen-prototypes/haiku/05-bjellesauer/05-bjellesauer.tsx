@@ -5,9 +5,6 @@ import { ArrowDown, ArrowUp, Download, Lock, Search } from "fa-icons";
 import type { SortDescriptor as AriaSortDescriptor, Key } from "react-aria-components";
 import { EmptyState } from "@/components/application/empty-state/empty-state";
 import { PaginationCardMinimal } from "@/components/application/pagination/pagination";
-import { SiteFooter } from "@/components/application/site-footer/site-footer";
-import type { SiteNavItem } from "@/components/application/site-header/site-brands";
-import { SiteHeader } from "@/components/application/site-header/site-header";
 import { Table, TableCard } from "@/components/application/table/table";
 import { Avatar } from "@/components/base/avatar/avatar";
 import { getInitials } from "@/components/base/avatar/utils";
@@ -184,24 +181,6 @@ const TRADES: Trade[] = [
 const LATEST_DATA = "2026-10-26";
 const LATEST_DATA_LABEL = "26.10.2026";
 
-const NAVIGATION: SiteNavItem[][] = [
-    [
-        { label: "Nyheter", href: "#" },
-        { label: "Børs", href: "#" },
-        { label: "Aksjer", href: "#" },
-    ],
-    [
-        { label: "Bjellesauene", href: "#", current: true },
-        { label: "Rapporter", href: "#" },
-        { label: "Meninger", href: "#" },
-    ],
-];
-
-const SHORTCUTS: SiteNavItem[] = [
-    { label: "Watchlist", href: "#" },
-    { label: "Forum", href: "#" },
-];
-
 const PERIODS = [
     { id: "1d", label: "1D" },
     { id: "1u", label: "1U" },
@@ -330,8 +309,6 @@ export default function Bjellesauer({ isSubscriber = true }: BjellesauerProps) {
 
     return (
         <div className="min-h-dvh bg-secondary_alt">
-            <SiteHeader brand="fa" navigation={NAVIGATION} shortcuts={SHORTCUTS} />
-
             <main className="mx-auto flex w-full flex-col gap-6 px-4 py-6 md:px-8">
                 <header className="flex flex-col gap-2">
                     <h1 className="text-display-xs font-semibold text-primary md:text-display-sm">Bjellesauene</h1>
@@ -541,19 +518,6 @@ export default function Bjellesauer({ isSubscriber = true }: BjellesauerProps) {
                     </Form>
                 </section>
             </main>
-
-            <SiteFooter
-                brand="fa"
-                links={[
-                    [
-                        { label: "Om Finansavisen", href: "#" },
-                        { label: "Kontakt", href: "#" },
-                    ],
-                ]}
-                publisherInfo={["Finansavisen AS", "Org.nr. 000 000 000"]}
-                copyright="© 2026 Finansavisen AS"
-                disclaimer="PLACEHOLDER: ansvarsfraskrivelse for Bjellesauene (innhold ikke oppgitt i brief)."
-            />
         </div>
     );
 }

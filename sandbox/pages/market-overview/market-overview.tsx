@@ -5,9 +5,6 @@ import { CardHeader } from "fa-design-system/components/application/card-header/
 import { ChartTooltipContent } from "fa-design-system/components/application/charts/charts-base";
 import { EmptyState } from "fa-design-system/components/application/empty-state/empty-state";
 import { type Period, type PeriodOption, PeriodSelector } from "fa-design-system/components/application/period-selector/period-selector";
-import { SiteFooter } from "fa-design-system/components/application/site-footer/site-footer";
-import type { SiteNavItem } from "fa-design-system/components/application/site-header/site-brands";
-import { SiteHeader } from "fa-design-system/components/application/site-header/site-header";
 import { Table } from "fa-design-system/components/application/table/table";
 import { Tabs } from "fa-design-system/components/application/tabs/tabs";
 import { Avatar } from "fa-design-system/components/base/avatar/avatar";
@@ -251,60 +248,6 @@ const buildSeries = (instrument: MarketInstrument, period: ChartPeriod): ChartPo
         };
     });
 };
-
-/* ------------------------------------------------------------------------------------------------
- * Header and footer data
- * ---------------------------------------------------------------------------------------------- */
-
-const navigation: SiteNavItem[][] = [
-    [
-        { label: "Siste nytt", href: "/siste" },
-        { label: "MittFa", href: "/mittfa" },
-    ],
-    [
-        { label: "Forum", href: "/forum" },
-        {
-            label: "Børs",
-            href: "/bors",
-            current: true,
-            items: [
-                { label: "Børsoversikt", href: "/bors" },
-                { label: "Råvarer", href: "/raavarer" },
-                { label: "Valuta", href: "/valuta" },
-                { label: "Kalender", href: "/kalender" },
-                { label: "Rapporter", href: "/rapporter" },
-            ],
-        },
-        { label: "Varsler", href: "/varsler" },
-        { label: "Watchlist", href: "/watchlist" },
-        { label: "Investorchat", href: "/investorchat" },
-    ],
-];
-
-const shortcuts: SiteNavItem[] = [
-    { label: "Siste", href: "/siste" },
-    { label: "Børs", href: "/bors", current: true },
-    { label: "Forum", href: "/forum" },
-    { label: "Varsler", href: "/varsler" },
-    { label: "Watchlist", href: "/watchlist" },
-    { label: "Chat", href: "/investorchat" },
-];
-
-const footerLinks: SiteNavItem[][] = [
-    [
-        { label: "eAvis", href: "/eavis" },
-        { label: "Annonsere", href: "/annonse" },
-        { label: "Arkiv", href: "/arkiv" },
-        { label: "Arrangementer", href: "/arrangementer" },
-        { label: "Bedriftsabonnement", href: "/bedrift" },
-    ],
-    [
-        { label: "Personvernerklæring", href: "/personvern" },
-        { label: "Vilkår", href: "/vilkar" },
-        { label: "Informasjonskapsler", href: "/cookies" },
-        { label: "Samtykkeinnstillinger", href: "/samtykke" },
-    ],
-];
 
 /* ------------------------------------------------------------------------------------------------
  * Sections
@@ -1229,16 +1172,6 @@ export const MarketOverviewPage = () => {
 
     return (
         <div className="min-h-dvh bg-secondary_alt">
-            <SiteHeader
-                brand="fa"
-                className="sticky top-0 z-30"
-                navigation={navigation}
-                shortcuts={shortcuts}
-                loginHref="/logg-inn"
-                subscribeHref="/abonnement"
-                onSearchPress={() => undefined}
-            />
-
             <main className="mx-auto w-full max-w-[1376px] px-4 py-6 md:px-8">
                 {/* 2. Real-time data banner */}
                 <div className="mb-6 flex flex-col gap-3 rounded-2xl border border-secondary bg-primary_alt p-4 sm:flex-row sm:items-center sm:justify-between md:px-5">
@@ -1327,23 +1260,6 @@ export const MarketOverviewPage = () => {
                     <CalendarCard className={cx(card, span.full)} />
                 </div>
             </main>
-
-            <SiteFooter
-                brand="fa"
-                links={footerLinks}
-                publisherInfo={["Utgis av Hegnar Media AS", "Hoffsveien 70 A, 0214 Oslo", "Sjefredaktør og adm. direktør: Trygve Hegnar"]}
-                copyright="©2026 Hegnar Media AS"
-                disclaimer="Børsdata levert av Millistream. Grafer fra TradingView."
-                disclaimerHref="/om-data"
-                socialLinks={[
-                    { platform: "facebook", href: "https://facebook.com/finansavisen" },
-                    { platform: "x", href: "https://x.com/finansavisen" },
-                    { platform: "linkedin", href: "https://linkedin.com/company/finansavisen" },
-                ]}
-                contactHref="/kontakt-oss"
-                appStoreHref="https://apps.apple.com/no/app/finansavisen"
-                googlePlayHref="https://play.google.com/store/apps/details?id=no.finansavisen"
-            />
         </div>
     );
 };

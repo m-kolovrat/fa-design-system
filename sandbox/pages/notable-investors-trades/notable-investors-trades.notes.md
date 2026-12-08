@@ -1,5 +1,8 @@
 # Bjellesauer – Siste handler
 
+> **2026-12-08:** `SiteHeader` and `SiteFooter` were removed from the library (they live in the
+> frontend app now), so the page no longer renders them. The notes below describe the page as built.
+
 **Prompt:** `/Users/mihovil/Desktop/insider-trades-brief.md` (the "Latest trades" view only; the sibling
 views exist as link tabs). Brand `fa`, Norwegian copy, invented investors.
 

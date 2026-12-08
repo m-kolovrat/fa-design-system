@@ -1,10 +1,5 @@
 import { useState } from "react";
 import { ChevronRight, Download, Lock, Play, Search, Star, StarFilled } from "fa-icons";
-import { SiteFooter } from "@/components/application/site-footer/site-footer";
-import type { SiteNavItem } from "@/components/application/site-header/site-brands";
-import { SiteHeader } from "@/components/application/site-header/site-header";
-import type { SiteMenuContent } from "@/components/application/site-header/site-menu-panel";
-import type { TickerItem } from "@/components/application/site-header/ticker-bar";
 import { AvatarLabelGroup } from "@/components/base/avatar/avatar-label-group";
 import { getInitials } from "@/components/base/avatar/utils";
 import { Badge, BadgeWithDot, BadgeWithIcon } from "@/components/base/badges/badges";
@@ -118,60 +113,6 @@ const market: MarketCell[] = [
     { label: "USD/NOK", value: "9,32" },
     { label: "Gull", value: "4 118 USD", change: "+0,27 %", direction: "up" }, // PLACEHOLDER
     { label: "US 10 år", value: "4,21 %", change: "+0,03 %", direction: "up" }, // PLACEHOLDER
-];
-
-const tickerItems: TickerItem[] = [
-    { label: "Oslo Børs", value: "2 126,86", change: "+0,09 %", direction: "up", href: "/ticker/OSEBX" },
-    { label: "Brent", value: "114,93", change: "−0,20 %", direction: "down", href: "/ticker/BRENT" },
-    { label: "Nikkei 225", value: "52 318,40", change: "+0,41 %", direction: "up", href: "/ticker/N225" },
-    { label: "Bitcoin", value: "94 215", change: "−1,12 %", direction: "down", href: "/ticker/BTC" },
-];
-
-const navigation: SiteNavItem[][] = [
-    [
-        { label: "Siste nytt", href: "/siste" },
-        {
-            label: "Børs",
-            href: "/bors",
-            items: [
-                { label: "Børsoversikt", href: "/bors" },
-                { label: "Råvarer", href: "/raavarer" },
-            ],
-        },
-        { label: "Watchlist", href: "/watchlist" },
-    ],
-    [
-        { label: "Kapital", href: "/kapital" },
-        { label: "Motor", href: "/motor" },
-    ],
-];
-
-const shortcuts: SiteNavItem[] = [
-    { label: "Børs", href: "/bors" },
-    { label: "Watchlist", href: "/watchlist" },
-    { label: "Forum", href: "/forum" },
-    { label: "Bjellesauer", href: "/bjellesauer" },
-];
-
-const menu: SiteMenuContent = {
-    columns: [
-        {
-            title: "Podcast",
-            href: "/podcast",
-            items: [{ label: "Aksjepodden", href: "/podcast/aksjepodden" }],
-        },
-    ],
-};
-
-const footerLinks: SiteNavItem[][] = [
-    [
-        { label: "Kontakt oss", href: "/kontakt-oss" },
-        { label: "Annonse", href: "/annonse" },
-    ],
-    [
-        { label: "Personvernerklæring", href: "/personvern" },
-        { label: "Vilkår", href: "/vilkar" },
-    ],
 ];
 
 function markerBadge(marker: Marker) {
@@ -521,6 +462,13 @@ function CareerCard() {
     );
 }
 
+const shortcuts: { label: string; href: string }[] = [
+    { label: "Børs", href: "/bors" },
+    { label: "Watchlist", href: "/watchlist" },
+    { label: "Forum", href: "/forum" },
+    { label: "Bjellesauer", href: "/bjellesauer" },
+];
+
 function ShortcutsCard() {
     return (
         <section aria-labelledby="shortcuts-heading" className={cx(card, "flex flex-col gap-3")}>
@@ -548,18 +496,6 @@ export interface ForsideProps {
 export default function Forside({ user }: ForsideProps) {
     return (
         <div className="min-h-dvh bg-secondary_alt">
-            <SiteHeader
-                brand="fa"
-                className="sticky top-0 z-30"
-                tickerItems={tickerItems}
-                navigation={navigation}
-                shortcuts={shortcuts}
-                menu={menu}
-                user={user ? { initials: user.initials, href: "/min-side" } : undefined}
-                loginHref="/logg-inn"
-                subscribeHref="/abonnement"
-                onSearchPress={() => document.querySelector<HTMLInputElement>('input[type="search"]')?.focus()}
-            />
             <main className="mx-auto w-full max-w-container px-4 py-6 md:px-8">
                 <h1 className="mb-6 text-display-xs font-semibold text-primary">{user ? `Hei, ${user.firstName}` : "Velkommen til Finansavisen"}</h1>
                 {!user && <SignUpCard />}
@@ -585,16 +521,6 @@ export default function Forside({ user }: ForsideProps) {
                     </div>
                 </div>
             </main>
-            <SiteFooter
-                brand="fa"
-                links={footerLinks}
-                publisherInfo={["Utgis av Hegnar Media AS"]}
-                copyright="©2026 Hegnar Media AS"
-                disclaimer="Kursdata er forsinket."
-                contactHref="/kontakt-oss"
-                appStoreHref="/app"
-                googlePlayHref="/app"
-            />
         </div>
     );
 }

@@ -1,5 +1,8 @@
 # Stock page (Markedsdata)
 
+> **2026-12-08:** `SiteHeader` and `SiteFooter` were removed from the library (they live in the
+> frontend app now), so the page no longer renders them. The notes below describe the page as built.
+
 **Prompt:** `/Users/mihovil/Desktop/stock-page-brief.md` (stock page, Markedsdata tab). Example stock:
 Norwegian Air Shuttle (NAS). Brand `fa`; all copy in Norwegian; ad rails dropped.
 

@@ -21,9 +21,8 @@ System". One library serves three publications: Finansavisen (`fa`), Kapital (`k
 
 - Dark mode is the `.dark-mode` class on `<html>` or a root element. Every semantic token switches
   on its own.
-- The publication is the `brand` prop on `SiteHeader` / `SiteFooter` (`"fa" | "kapital" | "motor"`).
-  Both carry the publication's navigation, Meny panel and footer content by default
-  (`siteContent[brand]`); pass those props only to override them.
+- The site header and footer (with the ticker bar and the Meny panel) aren't part of this library:
+  the frontend app provides them. A page built with the library leaves them out.
 - **Code is the source of truth.** The library, its tokens and this skill define the system; Figma
   is where changes are designed. When a frame you were given and the library disagree, build what
   the library has and report the difference (it belongs in `docs/figma-parity.md`).
@@ -143,9 +142,9 @@ focus-visible:outline-2 focus-visible:outline-offset-2`) and a hover (`hover:und
    headline, `hover:text-brand-secondary` in a table cell, see `table-cell-links`), never a link
    `Button`. Plain links inside running text stay `<a>` and follow the `prose` styles. Because
    there is no separate Link component, and a hand-styled link misses the focus ring and hover token.
-6. **fa-brand-via-prop** MUST Change publication looks only through `brand` and the existing brand
-   config (`siteBrands`). Never restyle a component per brand at the call site. Because overrides
-   live in exactly one place (see `docs/overrides.md`).
+6. **fa-no-brand-restyle** MUST Never restyle a component per publication (Kapital, Motor) at the
+   call site; the library has one look, and publication branding lives in the app's site header and
+   footer. Because overrides live in exactly one place (see `docs/overrides.md`).
 
 ### Tokens and styling
 
@@ -383,10 +382,6 @@ Each entry links to its reference page. Open it before using the component.
 
 ### Navigation
 
-- [Site header](references/components/site-header.md): the publication header with `TickerBar`
-  and `SiteMenuPanel`. `fa-design-system/components/application/site-header/site-header`
-- [Site footer](references/components/site-footer.md).
-  `fa-design-system/components/application/site-footer/site-footer`
 - [Tabs](references/components/tabs.md). `fa-design-system/components/application/tabs/tabs`
 - [Pagination](references/components/pagination.md).
   `fa-design-system/components/application/pagination/pagination`
