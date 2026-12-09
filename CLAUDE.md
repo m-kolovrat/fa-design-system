@@ -24,7 +24,7 @@ A component library viewed through Storybook and installed in apps from a git ta
 dev server. Use **npm** (`package-lock.json`).
 
 ```bash
-npm install --legacy-peer-deps   # first time only (eslint peer conflict)
+npm install                      # first time only
 npm run storybook                # Storybook at http://localhost:6006
 npm test                         # type-check + lint + prettier + token parity + token formats + skill drift + unit tests (run before every commit)
 npm run lint                     # eslint --fix on components/
@@ -36,7 +36,7 @@ npm run skill:check              # the skill vs the source: import paths, links,
 npm run unit                     # vitest on the *.test.ts files (pure functions and the guard scripts)
 npm run layout:check             # every story at 375 and 1440 px: nothing wider than the viewport (needs Playwright, see the script)
 npm run build-storybook          # static Storybook in ./storybook-static
-npm run build                    # the installable package in ./dist (also runs on install via `prepare`)
+npm run build                    # the installable package in ./dist (releases ship it built; see docs/releasing.md)
 npm run sandbox                  # sandbox Storybook at http://localhost:6008 (pages and experiment runs)
 npm run sandbox:check            # type-check + prettier + the fa-design-system eslint preset on sandbox/pages (not part of npm test)
 ```

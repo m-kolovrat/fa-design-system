@@ -19,7 +19,7 @@ come from `@untitledui/file-icons`.
    `componentNames` (`scripts/config.mjs`). Release: `npm version minor` (major when an asset is
    renamed or removed), then `git push --follow-tags`.
 4. **This repo**: change the tag in `package.json` (`"fa-icons": "github:startsiden/fa-icons#vX.Y.Z"`),
-   run `npm install --legacy-peer-deps`, check the stories that use the asset, and `npm test`.
+   run `npm install`, check the stories that use the asset, and `npm test`.
    Removed or renamed assets are breaking changes: update every import in the same PR.
 
 Logos and flags are imported from `"fa-icons"` (`<FaLargeLogo />`, `<Flag name="argentina-ars" />`,
