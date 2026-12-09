@@ -12,7 +12,9 @@ Components for accessibility and behavior.
   usage rules, the token reference and a page per component. When you change a
   component's props, sizes or colors, update its page in `skills/fa-design-system/references/components/`
   in the same change, and its row in `references/figma-map.md` when the change affects Figma
-  variants.
+  variants. A page with a `## Contract` section (the spec other stacks rebuild the component from,
+  see `references/replicating.md`; so far only `button.md`) also needs that section updated when
+  the component's measurements, tokens, states or keyboard behaviour change.
 
 Rules for using components, tokens and icons live in the skill only; this file doesn't repeat them.
 
@@ -24,10 +26,12 @@ dev server. Use **npm** (`package-lock.json`).
 ```bash
 npm install --legacy-peer-deps   # first time only (eslint peer conflict)
 npm run storybook                # Storybook at http://localhost:6006
-npm test                         # type-check + lint + prettier + token parity + skill drift + unit tests (run before every commit)
+npm test                         # type-check + lint + prettier + token parity + token formats + skill drift + unit tests (run before every commit)
 npm run lint                     # eslint --fix on components/
 npm run prettier                 # prettier --write on the repo
 npm run tokens:check             # styles/theme.css vs tokens/figma-tokens.json (see TOKENS.md)
+npm run tokens:build             # rewrite styles/tokens.css and styles/tokens.json from styles/theme.css (commit the result)
+npm run tokens:formats           # fails when those two files are out of date with theme.css (part of npm test)
 npm run skill:check              # the skill vs the source: import paths, links, index, props tables, no demo pointers
 npm run unit                     # vitest on the *.test.ts files (pure functions and the guard scripts)
 npm run layout:check             # every story at 375 and 1440 px: nothing wider than the viewport (needs Playwright, see the script)
@@ -43,7 +47,9 @@ files created while Storybook is running, so a new component renders unstyled un
 Releasing, what ships and why import paths are public API: [`docs/releasing.md`](docs/releasing.md).
 
 **Guards.** `skill:check` fails `npm test` when a skill page names a prop, path or file that doesn't
-exist, so a component change that forgets its page is caught. `eslint/index.mjs` is the skill's
+exist, so a component change that forgets its page is caught. It also checks every `## Contract`
+section: its four subsections, and that each token it names is in `styles/tokens.json`. It can't
+tell whether a contract's values still match the component; that is a review step. `eslint/index.mjs` is the skill's
 global rules as ESLint core rules, shipped as `fa-design-system/eslint` for apps and run on
 `sandbox/pages` by `sandbox:check`; it isn't run on `components/`, where the library legitimately
 uses raw elements and primitives. `layout:check` is the overflow probe (run it against a running
@@ -66,9 +72,10 @@ components/
 ├── shared-assets/     # Illustrations, background patterns, QR code, iPhone mockup, section divider
 └── internal/          # Storybook-only helpers (decorators); not part of the library
 hooks/                 # use-breakpoint, use-clipboard, use-resize-observer, use-active-item
-styles/                # index.css (shipped), globals.css (Storybook), theme.css (tokens), typography.css
+styles/                # index.css (shipped), globals.css (Storybook), theme.css (tokens), typography.css,
+                       # tokens.css + tokens.json (generated from theme.css for other stacks; never edit)
 tokens/                # figma-tokens.json: the committed Figma variable extract
-scripts/               # check-token-parity, build-package, setup
+scripts/               # check-token-parity, build-tokens, build-package, setup
 utils/                 # cx.ts (cx, sortCx), is-react-component.ts, countries, timezones
 public/images/         # Storybook-only assets (placeholder avatars); not shipped
 docs/                  # figma-parity, overrides, icons, releasing, storybook-docs
@@ -118,8 +125,9 @@ A component may use a primitive ramp step (`brand-700`) only when its Figma comp
 that primitive. Color, radius, spacing and type tokens are kept in sync
 with Figma: `styles/theme.css` is what the system uses, `tokens/figma-tokens.json` is the Figma
 snapshot it's checked against. Don't change a token on one side only: design the change in Figma
-if it needs exploring, then land it in `theme.css` and the snapshot in one commit and run
-`npm run tokens:check`. A mismatch is reported, never taken silently from either side. `TOKENS.md`
+if it needs exploring, then land it in `theme.css` and the snapshot in one commit, run
+`npm run tokens:build` (it rewrites `styles/tokens.css` and `styles/tokens.json`, the same tokens
+for stacks without Tailwind v4) and `npm run tokens:check`. A mismatch is reported, never taken silently from either side. `TOKENS.md`
 explains the layers and how to read values from Figma.
 
 ### Transitions

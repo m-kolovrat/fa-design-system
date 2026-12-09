@@ -44,6 +44,12 @@ System". One library serves three publications: Finansavisen (`fa`), Kapital (`k
   files in the library repo. In an app they're under `node_modules/fa-design-system/`; open them
   only when a reference page sends you there.
 
+## Other stacks
+
+A frontend that can't install the package (not React 19 with Tailwind CSS 4) takes the tokens as
+plain CSS or JSON and rebuilds a component from the Contract section of its page:
+[references/replicating.md](references/replicating.md). Only Button has a contract so far.
+
 ## Steps
 
 1. **Plan before you write code.** First decide what you were asked for. **A page or a screen:**
@@ -393,4 +399,5 @@ Each entry links to its reference page. Open it before using the component.
 ## Tokens
 
 The closed list, with what each token is for, the type, radius and shadow scales, spacing, page
-gutter and breakpoints: [references/tokens.md](references/tokens.md).
+gutter and breakpoints: [references/tokens.md](references/tokens.md). The same tokens without Tailwind
+(`styles/tokens.css`, `styles/tokens.json`): [references/replicating.md](references/replicating.md).
