@@ -10,7 +10,7 @@ The code is kept in sync with the [Fa Design System Figma file](https://www.figm
 Install a released version from its git tag (React 19 and Tailwind CSS v4.3 are peer dependencies):
 
 ```bash
-npm install github:startsiden/fa-design-system#v0.5.0
+npm install github:startsiden/fa-design-system#v0.6.0
 ```
 
 Import the styles in the app's main stylesheet, right after Tailwind. They bring the tokens,
