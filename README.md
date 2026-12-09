@@ -3,14 +3,14 @@
 React components for the Fa Design System, built with React 19, Tailwind CSS v4.3, TypeScript and React Aria.
 The code is kept in sync with the [Fa Design System Figma file](https://www.figma.com/design/ycDcr4jjOWyIneuxyL1xAd/Fa-Design-System).
 
-[Storybook](https://fa-design-system-mkolovrat-proficohrs-projects.vercel.app) • [Figma](https://www.figma.com/design/ycDcr4jjOWyIneuxyL1xAd/Fa-Design-System) • [Icons, flags and logos (`fa-icons`)](https://github.com/m-kolovrat/fa-icons)
+[Figma](https://www.figma.com/design/ycDcr4jjOWyIneuxyL1xAd/Fa-Design-System) • [Icons, flags and logos (`fa-icons`)](https://github.com/startsiden/fa-icons)
 
 ## Using it in an app
 
 Install a released version from its git tag (React 19 and Tailwind CSS v4.3 are peer dependencies):
 
 ```bash
-npm install github:m-kolovrat/fa-design-system#v0.4.0
+npm install github:startsiden/fa-design-system#v0.5.0
 ```
 
 Import the styles in the app's main stylesheet, right after Tailwind. They bring the tokens,

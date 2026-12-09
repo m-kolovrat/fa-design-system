@@ -1,6 +1,6 @@
 # Adding or updating icons, flags and logos
 
-Icons are designed in Figma, the [`fa-icons`](https://github.com/m-kolovrat/fa-icons) repo builds
+Icons are designed in Figma, the [`fa-icons`](https://github.com/startsiden/fa-icons) repo builds
 the package, and this repo only installs it; the package is what the system uses. Never add an SVG or icon component here, and don't pull in
 another icon library: an icon `fa-icons` doesn't have is designed in Figma first. File type icons
 come from `@untitledui/file-icons`.
@@ -18,7 +18,7 @@ come from `@untitledui/file-icons`.
    brand-colored logo goes in `keepColors`, a name that clashes with an export in
    `componentNames` (`scripts/config.mjs`). Release: `npm version minor` (major when an asset is
    renamed or removed), then `git push --follow-tags`.
-4. **This repo**: change the tag in `package.json` (`"fa-icons": "github:m-kolovrat/fa-icons#vX.Y.Z"`),
+4. **This repo**: change the tag in `package.json` (`"fa-icons": "github:startsiden/fa-icons#vX.Y.Z"`),
    run `npm install --legacy-peer-deps`, check the stories that use the asset, and `npm test`.
    Removed or renamed assets are breaking changes: update every import in the same PR.
 

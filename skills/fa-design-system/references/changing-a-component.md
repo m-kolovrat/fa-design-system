@@ -16,7 +16,7 @@ order, and say in your reply which one you used:
 4. **Patch it temporarily** with `patch-package` for an urgent bug fix, and report the bug so the
    patch can be removed after the next release.
 5. **Try a branch.** Point the dependency at a branch or tag of the library
-   (`github:m-kolovrat/fa-design-system#fix-table`) to test a change before it's released.
+   (`github:startsiden/fa-design-system#fix-table`) to test a change before it's released.
 6. **Eject it** only when the app really needs its own version: copy the source from
    `node_modules/fa-design-system/components/<path>.tsx` into the app, change its `@/…` imports to
    `fa-design-system/…`, and import the copy instead. The app then owns that file and stops getting
