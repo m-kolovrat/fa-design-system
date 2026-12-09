@@ -18,20 +18,18 @@ git dependencies unless each commit is allowlisted). `dist/` is built by
   fails when they are out of date. Their token names are public API like import paths are.
 - **Import paths are public API.** An app imports `fa-design-system/components/<path>`, the same
   path as `@/components/<path>` here. A folder with an `index.tsx` needs its own `exports` entry.
-- **Release:**
-    1. Bump the version in a pull request: `npm version minor --no-git-tag-version` (`patch` for fixes only). While the
-       library is below 1.0, a minor version may break: a renamed or removed component, prop or export
-       goes out as a minor and is called out in the Release notes. From 1.0 on, those need a `major`.
-    2. Once it is merged, run the **Prepare release** workflow (Actions → Prepare release → Run workflow). It
-       runs the checks, builds the package with `npm pack` (exactly what `files` ships), commits it without
-       `scripts` and `devDependencies` to the `release` branch (its parent is the main commit it was built
-       from), and drafts a GitHub Release with notes from the pull requests merged since the previous tag.
-    3. Open the draft under Releases, call out anything breaking (a removed component, a renamed prop) and
-       what apps must change, and **Publish release**. Publishing creates the `vX.Y.Z` tag on the release
-       commit; release tags are protected, so only an admin can.
-- **Never tag `main` by hand.** A tag on `main` has no `dist/`, so every app installing it would have to
-  build the package itself. `.github/workflows/release.yml` checks every pushed tag and fails on one that
-  isn't a built release.
+- **Release: every merge to `main` is a release.** `.github/workflows/release.yml` runs the checks, takes the next
+  minor version after the latest tag (below 1.0 a minor may break; from 1.0 on this changes), builds the package with
+  `npm pack` (exactly what `files` ships), commits it without `scripts` and `devDependencies` to the `release` branch
+  (its parent is the main commit it was built from), tags that commit `vX.Y.Z` and creates a GitHub Release with notes
+  from the pull requests merged since the previous tag. Nothing to run by hand, no version to bump in `package.json`
+  (the version on `main` isn't used). Merge several changes in one pull request when they belong in one release.
+- **Breaking changes:** write in the pull request what apps must change (a removed component, a renamed prop); it ends
+  up in the Release notes, and edit them on GitHub afterwards if needed.
+- **Tagging:** the "Protect release tags" ruleset lets only admins create `v*` tags, with **GitHub Actions** as a bypass
+  so the workflow can tag. Never tag `main` by hand: a tag on `main` has no `dist/`, so every app installing it would
+  have to build the package itself. `.github/workflows/check-tag.yml` checks every tag a person pushes and fails on one
+  that isn't a built release.
 - `styles/index.css` holds everything the components need except `@import "tailwindcss"`;
   `styles/globals.css` adds that for Storybook. Put new global CSS in `index.css`.
 - `npx fa-design-system setup` (`scripts/setup.mjs`) links the skill into an app's
