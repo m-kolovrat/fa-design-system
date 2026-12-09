@@ -1,0 +1,102 @@
+import type { FC, ReactElement, ReactNode } from "react";
+import type { ButtonProps as AriaButtonProps, LinkProps as AriaLinkProps } from "react-aria-components";
+export declare const styles: {
+    common: {
+        root: string;
+        icon: string;
+    };
+    sizes: {
+        sm: {
+            root: string;
+            linkRoot: string;
+        };
+        md: {
+            root: string;
+            linkRoot: string;
+        };
+        lg: {
+            root: string;
+            linkRoot: string;
+        };
+    };
+    colors: {
+        primary: {
+            root: string;
+        };
+        secondary: {
+            root: string;
+            iconOnlyRoot: string;
+        };
+        tertiary: {
+            root: string;
+            iconOnlyRoot: string;
+        };
+        "link-color": {
+            root: string;
+        };
+        "link-gray": {
+            root: string;
+        };
+        "primary-destructive": {
+            root: string;
+        };
+        "secondary-destructive": {
+            root: string;
+        };
+        "tertiary-destructive": {
+            root: string;
+        };
+        "link-destructive": {
+            root: string;
+        };
+    };
+};
+/**
+ * Common props shared between button and anchor variants
+ */
+export interface CommonProps {
+    /** Disables the button and shows a disabled state */
+    isDisabled?: boolean;
+    /** Shows a loading spinner and disables the button */
+    isLoading?: boolean;
+    /** The size variant of the button */
+    size?: keyof typeof styles.sizes;
+    /** The color variant of the button */
+    color?: keyof typeof styles.colors;
+    /** Icon component or element to show before the text */
+    iconLeading?: FC<{
+        className?: string;
+    }> | ReactNode;
+    /** Icon component or element to show after the text */
+    iconTrailing?: FC<{
+        className?: string;
+    }> | ReactNode;
+    /** Removes horizontal padding from the text content */
+    noTextPadding?: boolean;
+    /** When true, keeps the text visible during loading state */
+    showTextWhileLoading?: boolean;
+    /** The label. Leave it out (with an icon and an `aria-label`) for an icon-only button */
+    children?: ReactNode;
+    /** Layout classes only (`w-full`, `self-start`, margins); never fill, border, radius or padding */
+    className?: string;
+}
+/**
+ * Props for the button variant (non-link)
+ */
+export interface ButtonProps extends CommonProps, Omit<AriaButtonProps, "children" | "className"> {
+}
+/**
+ * Props for the link variant (anchor tag)
+ */
+interface LinkProps extends CommonProps, Omit<AriaLinkProps, "children" | "className"> {
+    /** Renders a link (React Aria `Link`) styled as a button. Leave it out for a button. */
+    href: NonNullable<AriaLinkProps["href"]>;
+}
+/** Union type of button and link props */
+export type Props = ButtonProps | LinkProps;
+/** Starts an action, or links somewhere styled as an action when given `href`. */
+export declare const Button: {
+    (props: LinkProps): ReactElement<LinkProps>;
+    (props: ButtonProps): ReactElement<ButtonProps>;
+};
+export {};

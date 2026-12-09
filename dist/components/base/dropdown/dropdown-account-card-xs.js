@@ -1,0 +1,13 @@
+"use client";
+import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
+import { useState } from "react";
+import { ChevronDown, Logout, Moon, Plus, Settings } from "fa-icons";
+import { Button as AriaButton, SubmenuTrigger } from "react-aria-components";
+import { Avatar } from "../avatar/avatar.js";
+import { Dropdown } from "./dropdown.js";
+import { cx } from "../../../utils/cx.js";
+export const DropdownAccountCardXS = () => {
+    const [selectedAccount, setSelectedAccount] = useState(new Set(["kari"]));
+    const [selectedTheme, setSelectedTheme] = useState(new Set(["light-mode"]));
+    return (_jsxs(Dropdown.Root, { children: [_jsxs(AriaButton, { className: ({ isPressed, isFocused }) => cx("relative flex w-38 cursor-pointer items-center gap-1.5 rounded-md bg-primary_alt p-2 text-left inset-ring-1 inset-ring-border-secondary outline-offset-2 outline-focus-ring", (isPressed || isFocused) && "outline-2"), children: [_jsx(Avatar, { size: "xs", src: "/images/avatars/kari-nordmann.svg", className: "size-5" }), _jsx("p", { className: "text-sm font-semibold text-primary", children: "Kari Nordmann" }), _jsx("div", { className: "absolute top-1 right-1 flex size-7 items-center justify-center rounded-sm", children: _jsx(ChevronDown, { className: "size-4 shrink-0 text-fg-quaternary" }) })] }), _jsx(Dropdown.Popover, { className: "w-50", children: _jsxs(Dropdown.Menu, { children: [_jsx(Dropdown.Item, { icon: Settings, addon: "\u2318S", children: "Settings" }), _jsx(Dropdown.Section, { selectionMode: "single", selectedKeys: selectedTheme, onSelectionChange: setSelectedTheme, children: _jsx(Dropdown.Item, { id: "dark-mode", icon: Moon, selectionIndicator: "toggle", children: "Dark mode" }) }), _jsx(Dropdown.Separator, {}), _jsxs(Dropdown.Section, { selectionMode: "single", selectedKeys: selectedAccount, onSelectionChange: setSelectedAccount, children: [_jsx(Dropdown.SectionHeader, { className: "px-4 pt-1.5 pb-0.5 text-xs font-semibold text-brand-secondary", children: "Switch Account" }), _jsx(Dropdown.Item, { id: "kari", avatarUrl: "/images/avatars/kari-nordmann.svg", selectionIndicator: "radio", children: "Kari Nordmann" }), _jsx(Dropdown.Item, { id: "thea", avatarUrl: "/images/avatars/thea-haugen.svg", selectionIndicator: "radio", children: "Thea Haugen" })] }), _jsx(Dropdown.Item, { icon: Plus, children: "Add account" }), _jsx(Dropdown.Separator, {}), _jsxs(SubmenuTrigger, { children: [_jsx(Dropdown.Item, { icon: Logout, children: "Sign out" }), _jsx(Dropdown.Popover, { placement: "right top", offset: -6, children: _jsxs(Dropdown.Menu, { children: [_jsx(Dropdown.Item, { children: "Current device" }), _jsx(Dropdown.Item, { children: "All devices" })] }) })] })] }) })] }));
+};

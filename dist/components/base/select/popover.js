@@ -1,0 +1,9 @@
+"use client";
+import { jsx as _jsx } from "react/jsx-runtime";
+import { Popover as AriaPopover } from "react-aria-components";
+import { cx } from "../../../utils/cx.js";
+export const Popover = (props) => {
+    return (_jsx(AriaPopover, { placement: "bottom", containerPadding: 0, offset: 4, ...props, className: (state) => cx("w-(--trigger-width) origin-(--trigger-anchor-point) overflow-x-hidden overflow-y-auto rounded-md bg-primary py-1 shadow-lg ring-1 ring-secondary_alt outline-hidden will-change-transform", state.isEntering &&
+            "duration-moderate ease-out animate-in fade-in placement-right:slide-in-from-left-0.5 placement-top:slide-in-from-bottom-0.5 placement-bottom:slide-in-from-top-0.5", state.isExiting &&
+            "duration-fast ease-out animate-out fade-out placement-right:slide-out-to-left-0.5 placement-top:slide-out-to-bottom-0.5 placement-bottom:slide-out-to-top-0.5", "max-h-56!", typeof props.className === "function" ? props.className(state) : props.className) }));
+};

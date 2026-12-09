@@ -1,0 +1,34 @@
+"use client";
+import { jsx as _jsx, jsxs as _jsxs, Fragment as _Fragment } from "react/jsx-runtime";
+import { useState } from "react";
+import { DotsVertical, LifeBuoy, Settings } from "fa-icons";
+import { FaLargeLogo, FaSmallLogo } from "fa-icons";
+import { AnimatePresence, MotionConfig, motion } from "motion/react";
+import { Button as AriaButton, DialogTrigger as AriaDialogTrigger, Popover as AriaPopover } from "react-aria-components";
+import { Avatar } from "../../../base/avatar/avatar.js";
+import { ButtonUtility } from "../../../base/buttons/button-utility.js";
+import { cx } from "../../../../utils/cx.js";
+import { MobileNavigationHeader } from "../base-components/mobile-header.js";
+import { NavAccountCard, NavAccountMenu } from "../base-components/nav-account-card.js";
+import { NavButton } from "../base-components/nav-button.js";
+import { NavItemBase } from "../base-components/nav-item.js";
+import { NavList } from "../base-components/nav-list.js";
+import { SECONDARY_SIDEBAR_SPRING } from "../config.js";
+/** Icon rail (68px); sub-items fly out on hover. Every item needs an `icon`. */
+export const SidebarNavigationSlim = ({ activeUrl, items, footerItems = [], hideBorder, hideRightBorder }) => {
+    const activeItem = [...items, ...footerItems].find((item) => item.href === activeUrl || item.items?.some((subItem) => subItem.href === activeUrl));
+    const [currentItem, setCurrentItem] = useState(activeItem ?? items[1] ?? items[0]);
+    const [isHovering, setIsHovering] = useState(false);
+    const isSecondarySidebarVisible = isHovering && Boolean(currentItem?.items?.length);
+    const MAIN_SIDEBAR_WIDTH = 68;
+    const SECONDARY_SIDEBAR_WIDTH = 256;
+    const mainSidebar = (_jsx("aside", { style: {
+            width: MAIN_SIDEBAR_WIDTH,
+        }, className: cx("group flex h-full max-h-full max-w-full overflow-y-auto py-1 pl-1 transition", isSecondarySidebarVisible && "bg-primary"), children: _jsxs("div", { className: cx("flex w-auto flex-col justify-between rounded-xl bg-primary pt-5 ring-1 ring-secondary transition duration-slower ring-inset", hideBorder && !isSecondarySidebarVisible && "ring-transparent"), children: [_jsx("div", { className: "flex justify-center px-3", children: _jsx(FaSmallLogo, { className: "h-6 w-auto text-fg-primary" }) }), _jsx("ul", { className: "mt-5 flex flex-col gap-0.5 px-3.5", children: items.map((item) => (_jsx("li", { children: _jsx(NavButton, { current: currentItem?.href === item.href, href: item.href, label: item.label || "", icon: item.icon, onClick: () => setCurrentItem(item) }) }, item.label))) }), _jsxs("div", { className: "mt-auto flex flex-col items-center gap-3 px-3 py-4", children: [footerItems.length > 0 && (_jsx("ul", { className: "flex flex-col gap-0.5", children: footerItems.map((item) => (_jsx("li", { children: _jsx(NavButton, { current: currentItem?.href === item.href, label: item.label || "", href: item.href, icon: item.icon, onClick: () => setCurrentItem(item) }) }, item.label))) })), _jsxs(AriaDialogTrigger, { children: [_jsx(AriaButton, { className: ({ isPressed, isFocused }) => cx("group relative inline-flex rounded-full", (isPressed || isFocused) && "outline-2 outline-offset-2 outline-focus-ring"), children: _jsx(Avatar, { border: true, status: "online", src: "/images/avatars/kari-nordmann.svg", size: "md", alt: "Kari Nordmann" }) }), _jsx(AriaPopover, { placement: "right bottom", offset: 8, crossOffset: 6, className: ({ isEntering, isExiting }) => cx("will-change-transform", isEntering &&
+                                        "duration-moderate ease-out animate-in fade-in placement-right:slide-in-from-left-2 placement-top:slide-in-from-bottom-2 placement-bottom:slide-in-from-top-2", isExiting &&
+                                        "duration-fast ease-out animate-out fade-out placement-right:slide-out-to-left-2 placement-top:slide-out-to-bottom-2 placement-bottom:slide-out-to-top-2"), children: _jsx(NavAccountMenu, {}) })] })] })] }) }));
+    const secondarySidebar = currentItem && (_jsx(MotionConfig, { reducedMotion: "user", children: _jsx(AnimatePresence, { initial: false, children: isSecondarySidebarVisible && (_jsx(motion.div, { initial: { width: 0, borderColor: "var(--color-border-secondary)" }, animate: { width: SECONDARY_SIDEBAR_WIDTH, borderColor: "var(--color-border-secondary)" }, exit: { width: 0, borderColor: "rgba(0,0,0,0)", transition: { borderColor: { type: "tween", delay: 0.05 } } }, transition: SECONDARY_SIDEBAR_SPRING, className: cx("relative h-full overflow-x-hidden overflow-y-auto bg-primary", !(hideBorder || hideRightBorder) && "box-content border-r-[1.5px]"), children: _jsxs("div", { style: { width: SECONDARY_SIDEBAR_WIDTH }, className: "flex h-full flex-col px-4 pt-6", children: [_jsx("h3", { className: "text-sm font-semibold text-brand-secondary", children: currentItem.label }), _jsx("ul", { className: "py-2", children: currentItem.items?.map((item) => (_jsx("li", { className: "py-px", children: _jsx(NavItemBase, { current: activeUrl === item.href, href: item.href, icon: item.icon, badge: item.badge, type: "link", children: item.label }) }, item.label))) }), _jsxs("div", { className: "sticky bottom-0 mt-auto flex justify-between bg-primary pb-5", children: [_jsxs("div", { children: [_jsx("p", { className: "text-sm font-semibold text-primary", children: "Kari Nordmann" }), _jsx("p", { className: "text-sm text-tertiary", children: "kari.nordmann@finansavisen.no" })] }), _jsx("div", { className: "absolute -top-1 right-0", children: _jsx(ButtonUtility, { size: "xs", color: "tertiary", tooltip: "Log out", icon: DotsVertical }) })] })] }) })) }) }));
+    return (_jsxs(_Fragment, { children: [_jsxs("div", { className: "z-50 hidden lg:fixed lg:inset-y-0 lg:left-0 lg:flex", onPointerEnter: () => setIsHovering(true), onPointerLeave: () => setIsHovering(false), children: [mainSidebar, secondarySidebar] }), _jsx("div", { style: {
+                    paddingLeft: MAIN_SIDEBAR_WIDTH,
+                }, className: "invisible hidden lg:sticky lg:top-0 lg:bottom-0 lg:left-0 lg:block" }), _jsx(MobileNavigationHeader, { children: _jsxs("aside", { className: "group flex h-full max-h-full w-full max-w-full flex-col justify-between overflow-y-auto bg-primary pt-4", children: [_jsx("div", { className: "px-4", children: _jsx(FaLargeLogo, { className: "h-6 w-auto text-fg-primary" }) }), _jsx(NavList, { items: items }), _jsxs("div", { className: "mt-auto flex flex-col gap-3 p-4", children: [_jsxs("div", { className: "flex flex-col", children: [_jsx(NavItemBase, { current: activeUrl === "/support", type: "link", href: "/support", icon: LifeBuoy, children: "Support" }), _jsx(NavItemBase, { current: activeUrl === "/settings", type: "link", href: "/settings", icon: Settings, children: "Settings" })] }), _jsx(NavAccountCard, {})] })] }) })] }));
+};

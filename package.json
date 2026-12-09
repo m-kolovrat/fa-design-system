@@ -1,6 +1,6 @@
 {
     "name": "fa-design-system",
-    "version": "0.6.0",
+    "version": "0.7.0",
     "description": "The Fa Design System: React components built with Tailwind CSS and React Aria, kept in sync with the Fa Design System Figma file.",
     "sideEffects": [
         "**/*.css"
@@ -64,27 +64,6 @@
     "bin": {
         "fa-design-system": "scripts/setup.mjs"
     },
-    "scripts": {
-        "storybook": "storybook dev -p 6006 --no-open",
-        "build-storybook": "storybook build -o ./storybook-static",
-        "sandbox": "storybook dev -c .storybook-sandbox -p 6008 --no-open",
-        "sandbox:build": "storybook build -c .storybook-sandbox -o ./sandbox-static",
-        "sandbox:check": "tsc --noEmit -p sandbox/tsconfig.json && prettier --check sandbox --ignore-path .gitignore && eslint -c eslint.sandbox.config.mjs sandbox/pages",
-        "lint": "eslint components --fix",
-        "lint:check": "eslint components",
-        "prettier": "prettier . --write",
-        "prettier:check": "prettier . --check",
-        "type-check": "tsc --noEmit",
-        "tokens:check": "node scripts/check-token-parity.mjs",
-        "tokens:build": "node scripts/build-tokens.mjs",
-        "tokens:formats": "node scripts/build-tokens.mjs --check",
-        "test": "npm run type-check && npm run lint:check && npm run prettier:check && npm run tokens:check && npm run tokens:formats && npm run skill:check && npm run unit",
-        "build": "node scripts/build-package.mjs",
-        "prepare": "node scripts/build-package.mjs",
-        "skill:check": "node scripts/check-skill.mjs",
-        "layout:check": "node scripts/check-layout.mjs",
-        "unit": "vitest run"
-    },
     "keywords": [
         "react",
         "components",
@@ -129,44 +108,5 @@
         "react": "^19.0.0",
         "react-dom": "^19.0.0",
         "tailwindcss": "^4.3.0"
-    },
-    "devDependencies": {
-        "@chromatic-com/storybook": "^5.2.1",
-        "@eslint/eslintrc": "^3.3.6",
-        "@fontsource-variable/inter": "^5.3.0",
-        "@storybook/addon-docs": "^10.5.3",
-        "@storybook/addon-themes": "^10.5.3",
-        "@storybook/react-vite": "^10.5.8",
-        "@tailwindcss/postcss": "^4.3.3",
-        "@tailwindcss/vite": "^4.3.3",
-        "@trivago/prettier-plugin-sort-imports": "^6.0.2",
-        "@types/node": "^26.1.1",
-        "@types/react": "^19.2.17",
-        "@types/react-dom": "^19.2.3",
-        "@typescript-eslint/eslint-plugin": "^8.65.0",
-        "@typescript-eslint/parser": "^8.65.0",
-        "@vitejs/plugin-react": "^6.0.4",
-        "eslint": "^9.39.0",
-        "eslint-config-prettier": "^10.1.8",
-        "eslint-plugin-jsx-a11y": "^6.10.2",
-        "eslint-plugin-prettier": "^5.5.6",
-        "eslint-plugin-react": "^7.37.5",
-        "eslint-plugin-react-hooks": "^7.1.1",
-        "eslint-plugin-react-refresh": "^0.5.3",
-        "eslint-plugin-simple-import-sort": "^14.0.0",
-        "eslint-plugin-storybook": "10.5.3",
-        "eslint-plugin-tailwindcss": "^4.2.0",
-        "eslint-plugin-unused-imports": "^4.4.1",
-        "postcss": "^8.5.21",
-        "prettier": "^3.9.6",
-        "prettier-plugin-tailwindcss": "^0.8.1",
-        "react": "^19.2.8",
-        "react-dom": "^19.2.8",
-        "storybook": "^10.5.3",
-        "tailwindcss": "^4.3.3",
-        "tsc-alias": "^1.9.9",
-        "typescript": "^5.9.3",
-        "vite": "^8.1.5",
-        "vitest": "^5.0.5"
     }
 }

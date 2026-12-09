@@ -1,0 +1,22 @@
+"use client";
+import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
+import { cx } from "../../../utils/cx.js";
+export const Circle = (props) => {
+    const { size = "lg", className } = props;
+    const Pattern = sizes[size];
+    return _jsx(Pattern, { className: className });
+};
+const lg = (props) => {
+    return (_jsxs("svg", { width: "768", height: "768", viewBox: "0 0 768 768", fill: "none", ...props, className: cx("text-border-secondary", props.className), children: [_jsx("mask", { id: "mask0_4933_392997", style: { maskType: "alpha" }, maskUnits: "userSpaceOnUse", x: "0", y: "0", width: "768", height: "768", children: _jsx("rect", { width: "768", height: "768", fill: "url(#paint0_radial_4933_392997)" }) }), _jsxs("g", { mask: "url(#mask0_4933_392997)", children: [_jsx("circle", { cx: "384", cy: "384", r: "47.5", stroke: "currentColor" }), _jsx("circle", { cx: "384", cy: "384", r: "95.5", stroke: "currentColor" }), _jsx("circle", { cx: "384", cy: "384", r: "143.5", stroke: "currentColor" }), _jsx("circle", { cx: "384", cy: "384", r: "191.5", stroke: "currentColor" }), _jsx("circle", { cx: "384", cy: "384", r: "239.5", stroke: "currentColor" }), _jsx("circle", { cx: "384", cy: "384", r: "287.5", stroke: "currentColor" }), _jsx("circle", { cx: "384", cy: "384", r: "335.5", stroke: "currentColor" }), _jsx("circle", { cx: "384", cy: "384", r: "383.5", stroke: "currentColor" })] }), _jsx("defs", { children: _jsxs("radialGradient", { id: "paint0_radial_4933_392997", cx: "0", cy: "0", r: "1", gradientUnits: "userSpaceOnUse", gradientTransform: "translate(384 384) rotate(90) scale(384 384)", children: [_jsx("stop", {}), _jsx("stop", { offset: "1", stopOpacity: "0" })] }) })] }));
+};
+const md = (props) => {
+    return (_jsxs("svg", { width: "480", height: "480", viewBox: "0 0 480 480", fill: "none", ...props, className: cx("text-border-secondary", props.className), children: [_jsx("mask", { id: "mask0_4933_393068", style: { maskType: "alpha" }, maskUnits: "userSpaceOnUse", x: "0", y: "0", width: "480", height: "480", children: _jsx("rect", { width: "480", height: "480", fill: "url(#paint0_radial_4933_393068)" }) }), _jsxs("g", { mask: "url(#mask0_4933_393068)", children: [_jsx("circle", { cx: "240", cy: "240", r: "47.5", stroke: "currentColor" }), _jsx("circle", { cx: "240", cy: "240", r: "79.5", stroke: "currentColor" }), _jsx("circle", { cx: "240", cy: "240", r: "111.5", stroke: "currentColor" }), _jsx("circle", { cx: "240", cy: "240", r: "143.5", stroke: "currentColor" }), _jsx("circle", { cx: "240", cy: "240", r: "143.5", stroke: "currentColor" }), _jsx("circle", { cx: "240", cy: "240", r: "175.5", stroke: "currentColor" }), _jsx("circle", { cx: "240", cy: "240", r: "207.5", stroke: "currentColor" }), _jsx("circle", { cx: "240", cy: "240", r: "239.5", stroke: "currentColor" })] }), _jsx("defs", { children: _jsxs("radialGradient", { id: "paint0_radial_4933_393068", cx: "0", cy: "0", r: "1", gradientUnits: "userSpaceOnUse", gradientTransform: "translate(240 240) rotate(90) scale(240 240)", children: [_jsx("stop", {}), _jsx("stop", { offset: "1", stopOpacity: "0" })] }) })] }));
+};
+const sm = (props) => {
+    return (_jsxs("svg", { width: "336", height: "336", viewBox: "0 0 336 336", fill: "none", ...props, className: cx("text-border-secondary", props.className), children: [_jsx("mask", { id: "mask0_4947_375931", style: { maskType: "alpha" }, maskUnits: "userSpaceOnUse", x: "0", y: "0", width: "336", height: "336", children: _jsx("rect", { width: "336", height: "336", fill: "url(#paint0_radial_4947_375931)" }) }), _jsxs("g", { mask: "url(#mask0_4947_375931)", children: [_jsx("circle", { cx: "168", cy: "168", r: "47.5", stroke: "currentColor" }), _jsx("circle", { cx: "168", cy: "168", r: "47.5", stroke: "currentColor" }), _jsx("circle", { cx: "168", cy: "168", r: "71.5", stroke: "currentColor" }), _jsx("circle", { cx: "168", cy: "168", r: "95.5", stroke: "currentColor" }), _jsx("circle", { cx: "168", cy: "168", r: "119.5", stroke: "currentColor" }), _jsx("circle", { cx: "168", cy: "168", r: "143.5", stroke: "currentColor" }), _jsx("circle", { cx: "168", cy: "168", r: "167.5", stroke: "currentColor" })] }), _jsx("defs", { children: _jsxs("radialGradient", { id: "paint0_radial_4947_375931", cx: "0", cy: "0", r: "1", gradientUnits: "userSpaceOnUse", gradientTransform: "translate(168 168) rotate(90) scale(168 168)", children: [_jsx("stop", {}), _jsx("stop", { offset: "1", stopOpacity: "0" })] }) })] }));
+};
+const sizes = {
+    sm,
+    md,
+    lg,
+};

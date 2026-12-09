@@ -1,0 +1,70 @@
+"use client";
+import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
+import { cx as clx, sortCx } from "../../../utils/cx.js";
+const sizes = sortCx({
+    xxs: {
+        strokeWidth: 6,
+        radius: 29,
+        valueClass: "text-sm font-semibold text-primary",
+        labelClass: "text-xs font-medium text-tertiary",
+        halfCircleTextPosition: "absolute bottom-0.5 text-center",
+    },
+    xs: {
+        strokeWidth: 16,
+        radius: 72,
+        valueClass: "text-display-xs font-semibold text-primary",
+        labelClass: "text-xs font-medium text-tertiary",
+        halfCircleTextPosition: "absolute bottom-0.5 text-center",
+    },
+    sm: {
+        strokeWidth: 20,
+        radius: 90,
+        valueClass: "text-display-sm font-semibold text-primary",
+        labelClass: "text-xs font-medium text-tertiary",
+        halfCircleTextPosition: "absolute bottom-2 text-center",
+    },
+    md: {
+        strokeWidth: 24,
+        radius: 108,
+        valueClass: "text-display-md font-semibold text-primary",
+        labelClass: "text-sm font-medium text-tertiary",
+        halfCircleTextPosition: "absolute bottom-1 text-center",
+    },
+    lg: {
+        strokeWidth: 28,
+        radius: 126,
+        valueClass: "text-display-lg font-semibold text-primary",
+        labelClass: "text-sm font-medium text-tertiary",
+        halfCircleTextPosition: "absolute bottom-0 text-center",
+    },
+});
+/** A ring that fills with the progress, with the value in the middle. */
+export const ProgressBarCircle = ({ value, min = 0, max = 100, size, label, valueFormatter, "aria-label": ariaLabel }) => {
+    const percentage = Math.round(((value - min) * 100) / (max - min));
+    const valueText = valueFormatter ? valueFormatter(value, percentage) : `${percentage}%`;
+    const sizeConfig = sizes[size];
+    const { strokeWidth, radius, valueClass, labelClass } = sizeConfig;
+    const diameter = 2 * (radius + strokeWidth / 2);
+    const width = diameter;
+    const height = diameter;
+    const viewBox = `0 0 ${width} ${height}`;
+    const cx = diameter / 2;
+    const cy = diameter / 2;
+    const textPosition = label ? "absolute text-center" : "absolute text-primary";
+    const strokeDashoffset = 100 - percentage;
+    return (_jsxs("div", { className: "flex flex-col items-center gap-0.5", children: [_jsxs("div", { role: "progressbar", "aria-label": ariaLabel ?? label, "aria-valuetext": String(valueText), "aria-valuenow": value, "aria-valuemin": min, "aria-valuemax": max, className: "relative flex w-max items-center justify-center", children: [_jsxs("svg", { "aria-hidden": "true", className: "-rotate-90", width: width, height: height, viewBox: viewBox, children: [_jsx("circle", { className: "stroke-bg-quaternary", cx: cx, cy: cy, r: radius, fill: "none", strokeWidth: strokeWidth, pathLength: "100", strokeDasharray: "100", strokeLinecap: "round" }), _jsx("circle", { className: "stroke-fg-brand-secondary", cx: cx, cy: cy, r: radius, fill: "none", strokeWidth: strokeWidth, pathLength: "100", strokeDasharray: "100", strokeLinecap: "round", strokeDashoffset: strokeDashoffset })] }), label && size !== "xxs" ? (_jsxs("div", { className: "absolute text-center", children: [_jsx("div", { className: labelClass, children: label }), _jsx("div", { className: valueClass, children: valueText })] })) : (_jsx("span", { className: clx(textPosition, valueClass), children: valueText }))] }), label && size === "xxs" && _jsx("div", { className: labelClass, children: label })] }));
+};
+/** A half ring (gauge) that fills with the progress, with the value below the arc. */
+export const ProgressBarHalfCircle = ({ value, min = 0, max = 100, size, label, valueFormatter, "aria-label": ariaLabel }) => {
+    const percentage = Math.round(((value - min) * 100) / (max - min));
+    const valueText = valueFormatter ? valueFormatter(value, percentage) : `${percentage}%`;
+    const sizeConfig = sizes[size];
+    const { strokeWidth, radius, valueClass, labelClass, halfCircleTextPosition } = sizeConfig;
+    const width = 2 * (radius + strokeWidth / 2);
+    const height = radius + strokeWidth;
+    const viewBox = `0 0 ${width} ${height}`;
+    const cx = "50%";
+    const cy = radius + strokeWidth / 2;
+    const strokeDashoffset = -50 - (100 - percentage) / 2;
+    return (_jsxs("div", { className: "flex flex-col items-center gap-0.5", children: [_jsxs("div", { role: "progressbar", "aria-label": ariaLabel ?? label, "aria-valuetext": String(valueText), "aria-valuenow": value, "aria-valuemin": min, "aria-valuemax": max, className: "relative flex w-max items-center justify-center", children: [_jsxs("svg", { "aria-hidden": "true", width: width, height: height, viewBox: viewBox, children: [_jsx("circle", { className: "stroke-bg-quaternary", cx: cx, cy: cy, r: radius, fill: "none", strokeWidth: strokeWidth, pathLength: "100", strokeDasharray: "100", strokeDashoffset: "-50", strokeLinecap: "round" }), _jsx("circle", { className: "origin-center -scale-x-100 stroke-fg-brand-secondary", cx: cx, cy: cy, r: radius, fill: "none", strokeWidth: strokeWidth, pathLength: "100", strokeDasharray: "100", strokeDashoffset: strokeDashoffset, strokeLinecap: "round" })] }), label && size !== "xxs" ? (_jsxs("div", { className: halfCircleTextPosition, children: [_jsx("div", { className: labelClass, children: label }), _jsx("div", { className: valueClass, children: valueText })] })) : (_jsx("span", { className: clx(halfCircleTextPosition, valueClass), children: valueText }))] }), label && size === "xxs" && _jsx("div", { className: labelClass, children: label })] }));
+};
