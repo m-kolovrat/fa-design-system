@@ -10,8 +10,9 @@ turns `@/` imports into relative ones). `dist/` is not committed.
   the docs it refers to. Stories, demos and `components/internal` don't ship.
 - **Import paths are public API.** An app imports `fa-design-system/components/<path>`, the same
   path as `@/components/<path>` here. A folder with an `index.tsx` needs its own `exports` entry.
-- **Release:** run `npm test` and `npm run build`, then `npm version minor` (`patch` for fixes only,
-  `major` when a component, prop or export is renamed or removed), then `git push --follow-tags`.
+- **Release:** run `npm test` and `npm run build`, then `npm version minor` (`patch` for fixes only), then `git push --follow-tags`. While the
+  library is below 1.0, a minor version may break: a renamed or removed component, prop or export
+  goes out as a minor and is called out in the Release notes. From 1.0 on, those need a `major`.
 - **GitHub Release:** pushing the tag runs `.github/workflows/release.yml`, which re-runs the
   checks on the tagged commit, confirms the tag matches `package.json`'s version, and creates a
   GitHub Release with notes generated from the pull requests merged since the previous tag. Apps
