@@ -1,6 +1,6 @@
 # Releasing the package
 
-Apps install the library like `fa-icons`: `"fa-design-system": "github:m-kolovrat/fa-design-system#vX.Y.Z"`.
+Apps install the library like `fa-icons`: `"fa-design-system": "github:startsiden/fa-design-system#vX.Y.Z"`.
 Installing runs `prepare`, which builds `dist/` with `scripts/build-package.mjs` (`tsc` with
 `tsconfig.build.json`, one file per source file so every `"use client"` survives, then `tsc-alias`
 turns `@/` imports into relative ones). `dist/` is not committed.

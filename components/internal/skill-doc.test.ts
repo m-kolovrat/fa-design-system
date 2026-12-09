@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { skillDoc, skillDocSections } from "./skill-doc";
 
-const GITHUB = "https://github.com/m-kolovrat/fa-design-system/blob/main/skills/fa-design-system/references/";
+const GITHUB = "https://github.com/startsiden/fa-design-system/blob/main/skills/fa-design-system/references/";
 
 const page = `# Badge
 

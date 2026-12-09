@@ -14,7 +14,7 @@
  * through `docs.description.component`. See "Component docs in Storybook" in docs/storybook-docs.md.
  */
 
-const REFERENCES_URL = "https://github.com/m-kolovrat/fa-design-system/blob/main/skills/fa-design-system/references/";
+const REFERENCES_URL = "https://github.com/startsiden/fa-design-system/blob/main/skills/fa-design-system/references/";
 
 /** A link target that is a relative path, not a URL, an anchor or a site-absolute path. */
 const isRelative = (href: string) => !/^([a-z][a-z0-9+.-]*:|#|\/)/i.test(href);

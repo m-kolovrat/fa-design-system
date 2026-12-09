@@ -96,12 +96,11 @@
         "node": ">=22"
     },
     "bugs": {
-        "url": "https://github.com/m-kolovrat/fa-design-system/issues"
+        "url": "https://github.com/startsiden/fa-design-system/issues"
     },
-    "homepage": "https://fa-design-system-mkolovrat-proficohrs-projects.vercel.app",
     "repository": {
         "type": "git",
-        "url": "https://github.com/m-kolovrat/fa-design-system.git"
+        "url": "https://github.com/startsiden/fa-design-system.git"
     },
     "dependencies": {
         "@internationalized/date": "^3.12.3",
@@ -110,7 +109,7 @@
         "@tailwindcss/typography": "^0.5.20",
         "@untitledui/file-icons": "^0.0.9",
         "embla-carousel-react": "^8.6.0",
-        "fa-icons": "github:m-kolovrat/fa-icons#v0.2.0",
+        "fa-icons": "github:startsiden/fa-icons#v0.2.0",
         "input-otp": "^1.4.2",
         "motion": "^12.42.2",
         "qr-code-styling": "^1.9.2",
