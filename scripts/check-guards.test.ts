@@ -6,7 +6,7 @@ import { describe, expect, it } from "vitest";
  * as committed. A guard that throws on a missing file or a changed layout would otherwise fail
  * silently as "the check passed".
  */
-const run = (script: string) => execFileSync(process.execPath, [script], { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] });
+const run = (...args: string[]) => execFileSync(process.execPath, args, { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] });
 
 describe("guard scripts", () => {
     it("check-skill.mjs passes on the committed skill", () => {
@@ -15,5 +15,9 @@ describe("guard scripts", () => {
 
     it("check-token-parity.mjs passes on the committed tokens", () => {
         expect(() => run("scripts/check-token-parity.mjs")).not.toThrow();
+    });
+
+    it("build-tokens.mjs --check finds the committed token formats up to date", () => {
+        expect(() => run("scripts/build-tokens.mjs", "--check")).not.toThrow();
     });
 });

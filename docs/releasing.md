@@ -8,6 +8,11 @@ turns `@/` imports into relative ones). `dist/` is not committed.
 - **What ships** is set by `files` and `exports` in `package.json`: the built components, their
   source (for ejecting), `styles/` (apps import `fa-design-system/styles/index.css`), the skill and
   the docs it refers to. Stories, demos and `components/internal` don't ship.
+- **Tokens for other stacks** ship as `styles/tokens.css` (plain custom properties, `:root` and
+  `.dark-mode`) and `styles/tokens.json`, through the same `styles` entry in `files` and the
+  `./styles/*` export. They are generated from `styles/theme.css` by `npm run tokens:build` and
+  committed, so a frontend that can't install the package can copy them from a tag; `npm test`
+  fails when they are out of date. Their token names are public API like import paths are.
 - **Import paths are public API.** An app imports `fa-design-system/components/<path>`, the same
   path as `@/components/<path>` here. A folder with an `index.tsx` needs its own `exports` entry.
 - **Release:** run `npm test` and `npm run build`, then `npm version minor` (`patch` for fixes only), then `git push --follow-tags`. While the

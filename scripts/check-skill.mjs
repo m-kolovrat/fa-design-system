@@ -19,7 +19,12 @@
  *      props inherited from React Aria and React count. See `propNamesOf` for what
  *      is gathered and `collectPropsRows` for how rows are read.
  *
- * Check 6 of the brief (figma-map.md paths) is check 1 applied to that file.
+ *   6. a `## Contract` section (the stack-neutral spec of a component, see
+ *      references/replicating.md) misses one of its four subsections, has them out of
+ *      order, or names a custom property that styles/tokens.json doesn't have. The
+ *      same token check covers references/replicating.md itself.
+ *
+ * figma-map.md paths are check 1 applied to that file.
  *
  * A miss in check 5 is reported, never resolved here: a row that documents a type
  * rather than a prop belongs in a `## Types` section of the page.
@@ -71,6 +76,7 @@ const CHECKS = [
     "Component index is complete and exact",
     "Nothing an app can't reach",
     "Props tables match the types",
+    "Contracts are complete and name real tokens",
 ];
 const issues = CHECKS.map(() => []);
 
@@ -431,6 +437,59 @@ for (const [file, files] of pageFiles) {
 }
 
 // ---------------------------------------------------------------------------
+// 6. Contracts are complete and name real tokens
+// ---------------------------------------------------------------------------
+
+const CONTRACT_PARTS = ["Parts", "Sizes", "States", "Behaviour"];
+// A name that ends in a hyphen (`--color-`) is a prefix being explained, not a token.
+const TOKEN_RE = /`(--[a-z][A-Za-z0-9_-]*[A-Za-z0-9_])`/g;
+
+const tokensJsonPath = path.join(ROOT, "styles/tokens.json");
+if (!existsSync(tokensJsonPath)) fail(`${rel(tokensJsonPath)} is missing; run \`npm run tokens:build\``);
+const tokenNames = new Set(
+    Object.values(JSON.parse(readFileSync(tokensJsonPath, "utf8")))
+        .filter(Array.isArray)
+        .flat()
+        .map((token) => token.name),
+);
+
+let contractsChecked = 0;
+let contractTokensChecked = 0;
+for (const [file, lines] of docs) {
+    const wholeFile = path.basename(file) === "replicating.md";
+    const start = lines.findIndex((l) => /^## Contract\s*$/.test(l));
+    if (start === -1 && !wholeFile) continue;
+
+    let end = lines.length;
+    if (start !== -1) {
+        const next = lines.findIndex((l, i) => i > start && /^## /.test(l));
+        if (next !== -1) end = next;
+        contractsChecked++;
+        const found = [];
+        for (let i = start; i < end; i++) {
+            const m = lines[i].match(/^### (.+?)\s*$/);
+            if (m) found.push(m[1]);
+        }
+        if (found.join(" · ") !== CONTRACT_PARTS.join(" · ")) {
+            record(
+                6,
+                file,
+                start + 1,
+                `\`## Contract\` must have the subsections ${CONTRACT_PARTS.join(", ")} in that order; found ${found.join(", ") || "none"}`,
+            );
+        }
+    }
+
+    const [from, to] = wholeFile ? [0, lines.length] : [start, end];
+    for (let i = from; i < to; i++) {
+        for (const m of lines[i].matchAll(TOKEN_RE)) {
+            contractTokensChecked++;
+            if (!tokenNames.has(m[1])) record(6, file, i + 1, `\`${m[1]}\` is not a token in styles/tokens.json`);
+        }
+    }
+}
+
+// ---------------------------------------------------------------------------
 // Report
 // ---------------------------------------------------------------------------
 
@@ -451,7 +510,7 @@ if (total > 0) {
 }
 
 console.log(
-    `✓ ${rel(SKILL_DIR)} matches the component source (${pages.length} pages, ${allComponentFiles.length} component files, ${propsChecked} props rows, ${elapsed}s)`,
+    `✓ ${rel(SKILL_DIR)} matches the component source (${pages.length} pages, ${allComponentFiles.length} component files, ${propsChecked} props rows, ${contractsChecked} contract(s) with ${contractTokensChecked} token mentions, ${elapsed}s)`,
 );
 
 function fail(msg) {

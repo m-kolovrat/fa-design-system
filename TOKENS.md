@@ -170,3 +170,35 @@ reconcile it here the same way §5's worked examples do, and consider extending
 See **Foundations → Motion** in Storybook for the full scale, and the "Transitions" section
 of `CLAUDE.md` for the house convention (hover is instant; the scale is for movement and
 overlays only).
+
+---
+
+## 9. The same tokens for other stacks
+
+`styles/theme.css` is a Tailwind v4 `@theme` block, so only a Tailwind v4 app can read it. Two
+generated files carry the same tokens to everything else (Tailwind 3, Sass, MUI, Astro, plain CSS):
+
+| File                 | What it is                                                                                                                                                                                        |
+| -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `styles/tokens.css`  | Custom properties: light values on `:root`, dark values under `.dark-mode`. Values keep their `var()` chains.                                                                                     |
+| `styles/tokens.json` | Arrays `color`, `radius`, `spacing`, `type`, `shadow`, `motion` of `{ name, light, dark, alias?, px? }`, every value resolved to a literal (colors as hex), for stacks without custom properties. |
+
+- **Generated, committed, never edited.** `npm run tokens:build` (`scripts/build-tokens.mjs`)
+  rewrites both from `theme.css`; `npm run tokens:formats` (part of `npm test`) fails when they
+  are out of date. They are committed so a repo that can't install the package can copy them from
+  a tag.
+- **Names** are the `theme.css` names: `--color-bg-brand-solid`, `--radius-md`, `--text-sm`.
+- **Left out** (Tailwind plumbing, listed in `SKIPPED` in the script): the `--color-*: initial`
+  reset, the utility namespaces `--background-color-*`, `--text-color-*`, `--border-color-*`,
+  `--ring-color-*` and `--outline-color-*` (each an alias of a `--color-*` token, which is the name
+  another stack uses) and `--animate-*` (needs its `@keyframes`).
+- **Added:** `--spacing: 0.25rem`, Tailwind's spacing base. `theme.css` builds the type scale on it
+  without declaring it; the generated files write those sizes out (`--text-sm: 0.875rem`).
+- **Dark mode on any element.** A token the dark block doesn't repeat but that points at one it
+  does (`--color-text-disabled`, `--shadow-xs-skeuomorphic`) is declared again under `.dark-mode`
+  in `tokens.css`, so the class also works below the root element.
+- A custom property with a prefix the script doesn't know fails the build: add it to `GROUPS` (a
+  token) or `SKIPPED` (plumbing) there.
+
+How a frontend takes these and rebuilds a component from its contract:
+`skills/fa-design-system/references/replicating.md`.
