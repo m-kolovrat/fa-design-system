@@ -44,7 +44,7 @@ it always matches the components. Run setup again after updating the package to 
 ## Working on the library
 
 ```bash
-npm install --legacy-peer-deps
+npm install
 npm run storybook   # http://localhost:6006
 npm test            # type-check, lint, prettier, token parity, skill drift and unit tests
 npm run build       # the package in dist/ (also runs on install)

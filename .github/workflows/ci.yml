@@ -15,7 +15,7 @@ jobs:
               with:
                   node-version-file: .nvmrc
                   cache: npm
-            - run: npm ci --legacy-peer-deps
+            - run: npm ci
             - run: npm run test
             # The package build apps install, and the Storybook build Vercel deploys.
             - run: npm run build

@@ -138,7 +138,7 @@ its inverted step mapping, e.g. `utility-red-50 → error-950`).
 ## 7. Verify a change
 
 ```bash
-npm install --legacy-peer-deps   # first time only (eslint peer conflict)
+npm install                      # first time only
 npm run tokens:check             # theme.css vs. tokens/figma-tokens.json parity
 npm run storybook                # → http://localhost:6006
 ```
