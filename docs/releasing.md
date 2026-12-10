@@ -1,12 +1,12 @@
 # Releasing the package
 
-Apps install the library like `fa-icons`: `"fa-design-system": "github:startsiden/fa-design-system#vX.Y.Z"`.
-A release tag points at the **built package** on the `release` branch, so installing it builds
-nothing: no dev tools, no `prepare`, no build-script allowlist in the app (pnpm refuses to build
-git dependencies unless each commit is allowlisted). `dist/` is built by
-`scripts/build-package.mjs` (`tsc` with `tsconfig.build.json`, one file per source file so every
-`"use client"` survives, then `tsc-alias` turns `@/` imports into relative ones). On `main`,
-`dist/` is not committed.
+Apps don't install the library from GitHub. Every release attaches the built package to its GitHub Release
+(`fa-design-system-X.Y.Z.tgz`, no scripts, nothing to build), and apps keep that file in their own repo (`vendor/`),
+depending on it as `"fa-design-system": "file:vendor/fa-design-system-X.Y.Z.tgz"`. Building an app therefore never needs
+access to this repo, which can be private. The app templates pick up new releases by themselves. `fa-icons` is a peer
+dependency of the released package: apps keep its released `.tgz` in `vendor/` too. `dist/` is built by
+`scripts/build-package.mjs` (`tsc` with `tsconfig.build.json`, one file per source file so every `"use client"`
+survives, then `tsc-alias` turns `@/` imports into relative ones) and is not committed.
 
 - **What ships** is set by `files` and `exports` in `package.json`: the built components, their
   source (for ejecting), `styles/` (apps import `fa-design-system/styles/index.css`), the skill and
@@ -19,17 +19,15 @@ git dependencies unless each commit is allowlisted). `dist/` is built by
 - **Import paths are public API.** An app imports `fa-design-system/components/<path>`, the same
   path as `@/components/<path>` here. A folder with an `index.tsx` needs its own `exports` entry.
 - **Release: every merge to `main` is a release.** `.github/workflows/release.yml` runs the checks, takes the next
-  minor version after the latest tag (below 1.0 a minor may break; from 1.0 on this changes), builds the package with
-  `npm pack` (exactly what `files` ships), commits it without `scripts` and `devDependencies` to the `release` branch
-  (its parent is the main commit it was built from), tags that commit `vX.Y.Z` and creates a GitHub Release with notes
-  from the pull requests merged since the previous tag. Nothing to run by hand, no version to bump in `package.json`
-  (the version on `main` isn't used). Merge several changes in one pull request when they belong in one release.
+  minor version after the latest tag (below 1.0 a minor may break; from 1.0 on this changes), builds the package, tags
+  the merged commit `vX.Y.Z` and creates a GitHub Release with the package attached and notes from the pull requests
+  merged since the previous tag. Nothing to run by hand, and no version to bump in `package.json` (the version on `main`
+  isn't used). Merge several changes in one pull request when they belong in one release.
 - **Breaking changes:** write in the pull request what apps must change (a removed component, a renamed prop); it ends
   up in the Release notes, and edit them on GitHub afterwards if needed.
-- **Tagging:** the "Protect release tags" ruleset lets only admins create `v*` tags, with **GitHub Actions** as a bypass
-  so the workflow can tag. Never tag `main` by hand: a tag on `main` has no `dist/`, so every app installing it would
-  have to build the package itself. `.github/workflows/check-tag.yml` checks every tag a person pushes and fails on one
-  that isn't a built release.
+- **Tagging:** the "Protect release tags" ruleset lets only admins and deploy keys create `v*` tags; the workflow pushes
+  the tag with the `RELEASE_DEPLOY_KEY` deploy key (a repo secret). A tag made by hand makes no Release and no package,
+  so apps never see it.
 - `styles/index.css` holds everything the components need except `@import "tailwindcss"`;
   `styles/globals.css` adds that for Storybook. Put new global CSS in `index.css`.
 - `npx fa-design-system setup` (`scripts/setup.mjs`) links the skill into an app's

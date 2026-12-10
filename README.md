@@ -7,11 +7,18 @@ The code is kept in sync with the [Fa Design System Figma file](https://www.figm
 
 ## Using it in an app
 
-Install a released version from its git tag (React 19 and Tailwind CSS v4.3 are peer dependencies):
+Every release attaches the built package to its [GitHub Release](https://github.com/startsiden/fa-design-system/releases).
+Apps keep it, and the matching `fa-icons` package, in their own repo and install from the file, so building an app
+never needs access to this repo (React 19 and Tailwind CSS v4.3 are peer dependencies):
 
 ```bash
-npm install github:startsiden/fa-design-system#v0.6.0
+mkdir -p vendor
+gh release download vX.Y.Z -R startsiden/fa-design-system -p '*.tgz' -D vendor
+gh release download vA.B.C -R startsiden/fa-icons -p '*.tgz' -D vendor
+npm install ./vendor/fa-design-system-X.Y.Z.tgz ./vendor/fa-icons-A.B.C.tgz
 ```
+
+The FA app templates already include both and pick up new releases by themselves.
 
 Import the styles in the app's main stylesheet, right after Tailwind. They bring the tokens,
 typography, plugins and the `dark` variant, and point Tailwind at the components:

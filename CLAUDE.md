@@ -20,7 +20,7 @@ Rules for using components, tokens and icons live in the skill only; this file d
 
 ## Development Commands
 
-A component library viewed through Storybook and installed in apps from a git tag. There is no app
+A component library viewed through Storybook and installed in apps from the package each release attaches (see docs/releasing.md). There is no app
 dev server. Use **npm** (`package-lock.json`).
 
 ```bash
