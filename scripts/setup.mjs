@@ -24,6 +24,10 @@ if (command !== "setup") {
 const app = process.cwd();
 const skillSource = join(dirname(fileURLToPath(import.meta.url)), "..", "skills", "fa-design-system");
 const skillTarget = join(app, ".claude", "skills", "fa-design-system");
+// The link goes through the app's node_modules/fa-design-system, not the path this script runs from: under pnpm
+// that is the package's real folder, whose name holds the version, so the link would break on the next update.
+const installed = join(app, "node_modules", "fa-design-system", "skills", "fa-design-system");
+const linkSource = existsSync(installed) ? installed : skillSource;
 
 // 1. Skill
 if (existsSync(skillTarget) || isLink(skillTarget)) {
@@ -31,7 +35,7 @@ if (existsSync(skillTarget) || isLink(skillTarget)) {
 } else {
     mkdirSync(dirname(skillTarget), { recursive: true });
     try {
-        symlinkSync(relative(dirname(skillTarget), skillSource), skillTarget, "dir");
+        symlinkSync(relative(dirname(skillTarget), linkSource), skillTarget, "dir");
         console.log("✓ Linked .claude/skills/fa-design-system → the installed package");
     } catch {
         // Symlinks can be unavailable (Windows without developer mode); a copy works but won't follow updates.
